@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>俄罗斯方块 | shell</title>
+<meta name="description" content="shell 站内的俄罗斯方块小游戏：10×20 棋盘、七袋随机、幽灵落点、等级提速，键盘与触屏都能玩，最高分存本机。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ===== 头部 ===== -->
+<header class="hero">
+  <div class="crumb">
+    <a class="back" href="index.html">&larr; shell</a>
+    <span class="slash">/</span>
+    <span class="repo">games</span>
+    <span class="slash">/</span>
+    <span>tetris.html</span>
+    <span class="tag">public · playable</span>
+  </div>
+  <h1><span class="hash">#</span>俄罗斯方块</h1>
+  <p class="hero-desc">十列、二十行，七种方块循环落下。把空隙填平就能消行，消得越多下落越快。键盘和触屏都能玩，最高分存在本机。</p>
+  <div class="stats">
+    <span><span class="dot"></span>棋盘：<b>10 × 20</b></span>
+    <span>方块：<b>7 种 · 七袋随机</b></span>
+    <span>输入：<b>键盘 / 触屏</b></span>
+    <span>提速：<b>每 10 行升一级</b></span>
+  </div>
+</header>
+
+<main>
+  <div class="game-stage">
+
+    <!-- ===== 棋盘 ===== -->
+    <div class="board-col">
+      <div class="board-shell">
+        <canvas id="board" width="300" height="600" role="img" aria-label="俄罗斯方块游戏棋盘"></canvas>
+        <div class="board-overlay is-show" id="overlay">
+          <div class="ov-title" id="ovTitle">准备就绪</div>
+          <p class="ov-note" id="ovNote">方向键移动与旋转，空格直接落底。</p>
+          <button class="btn-primary" id="ovBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+
+      <!-- 触屏操作 -->
+      <div class="touch-pad" aria-label="触屏操作">
+        <button class="pad-btn" type="button" data-action="left" aria-label="左移">&larr;</button>
+        <button class="pad-btn" type="button" data-action="rotate" aria-label="顺时针旋转">&#8635;</button>
+        <button class="pad-btn" type="button" data-action="right" aria-label="右移">&rarr;</button>
+        <button class="pad-btn" type="button" data-action="down" aria-label="下移">&darr;</button>
+        <button class="pad-btn span-2" type="button" data-action="drop" aria-label="直接落底">落底</button>
+        <button class="pad-btn span-2" type="button" data-action="pause" aria-label="暂停或继续">暂停 / 继续</button>
+        <button class="pad-btn" type="button" data-action="reset" aria-label="重新开始">重开</button>
+      </div>
+    </div>
+
+    <!-- ===== 侧栏 ===== -->
+    <aside class="game-side">
+      <div class="board-panel">
+        <div class="panel-title"><span class="dot"></span>数据 / stats</div>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-label">score</span>
+            <b class="stat-value" id="score">0</b>
+          </div>
+          <div class="stat">
+            <span class="stat-label">best</span>
+            <b class="stat-value" id="best">0</b>
+          </div>
+          <div class="stat">
+            <span class="stat-label">level</span>
+            <b class="stat-value" id="level">1</b>
+          </div>
+          <div class="stat">
+            <span class="stat-label">lines</span>
+            <b class="stat-value" id="lines">0</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel">
+        <div class="panel-title"><span class="dot"></span>下一个 / next</div>
+        <div class="next-wrap">
+          <canvas id="next" width="120" height="120" role="img" aria-label="下一个方块预览"></canvas>
+        </div>
+      </div>
+
+      <div class="board-panel panel-keys">
+        <div class="panel-title"><span class="dot"></span>操作 / keys</div>
+        <ul class="key-list">
+          <li><span class="kbd">&larr;</span><span class="kbd">&rarr;</span>左右移动</li>
+          <li><span class="kbd">&uarr;</span><span class="kbd">X</span>顺时针旋转</li>
+          <li><span class="kbd">Z</span>逆时针旋转</li>
+          <li><span class="kbd">&darr;</span>加速下落</li>
+          <li><span class="kbd">Space</span>直接落底</li>
+          <li><span class="kbd">P</span>暂停 / 继续</li>
+          <li><span class="kbd">R</span>重新开始</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/tetris.js"></script>
+<script src="assets/js/site-footer.js"></script>
+</body>
+</html>
