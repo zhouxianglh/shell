@@ -46,6 +46,7 @@ shell/
 ├── favicon.svg             # 站点图标（SVG，随系统缩放不糊）
 ├── apple-touch-icon.png    # iOS 主屏图标 180×180
 ├── icon-512.png            # PWA / 通用大图标 512×512
+├── manifest.json           # PWA 清单（站名 / 图标 / 主题色 / 启动方式），由各页 <head> 引用
 ├── tools/
 │   ├── seo.py              # 元信息同步：head SEO 块 / robots / sitemap / 资源版本号
 │   └── check.py            # 提交前自检：结构 / 链接 / 索引 / 缓存 / 可达性
@@ -197,7 +198,8 @@ shell/
 |---|---|---|
 | 页面自身 | `<title>`、`meta description`、正文、`<h1>` | 手写 |
 | `site.json` | 域名、站点名、作者、`lang`/`locale`、OG 封面、`noindex` 列表、sitemap 优先级 | 手写 |
-| 生成物 | 每页 `<!-- seo:start -->` 块（canonical / OG / Twitter / JSON-LD）、`robots.txt`、`sitemap.xml`、`?v=` 版本号 | `tools/seo.py` |
+| `manifest.json` | PWA 清单（站名、图标、主题色、启动方式） | 手写（静态文件，复用 `icon-512.png` / `apple-touch-icon.png`） |
+| 生成物 | 每页 `<!-- seo:start -->` 块（canonical / OG / Twitter / JSON-LD / manifest 链接）、`robots.txt`、`sitemap.xml`、`?v=` 版本号 | `tools/seo.py` |
 
 规则：
 
@@ -207,6 +209,12 @@ shell/
 - **`noindex` 页面**（当前只有 `404.html`）：不进 sitemap、不写 canonical、`robots` 为 `noindex,follow`。列表在 `site.json` 的 `noindex` 里，工具与自检都以此为准。
 - **资源版本号**用内容哈希（md5 前 8 位），不是时间戳：内容不变则版本不变，内容一变 URL 就变；配合 Cloudflare 的长缓存也不会出现「改了样式但用户还看旧的」。
 - **新增静态资源**（`assets/css/*.css`、`assets/js/*.js`）自动进入版本号池（`site.json` 的 `assetGlobs`），不需要改脚本。
+
+结构化数据约定（JSON-LD）：
+
+- 面包屑分三种模式（`PAGE_KINDS` 第三元）：首页 / 文库 / 游戏 / 404 不生成；文库正文页生成「shell > 文库 > 页面」三级；双截棍 / 陆地冲浪板这类独立功能页生成「shell > 页面」两级——独立功能页不属于文库，不能再挂「文库」这一级；
+- Article / CreativeWork 附带 `image`（社交封面）与 `articleSection`（文库正文 → 文库，双截棍 / 陆地冲浪板 → 各自栏目），`Person` 带 `url`；
+- 面包屑末级用不含站名后缀的页面标题（如「诗经 · 十五首」而非「诗经 · 十五首 | shell」）。
 
 命令：
 
@@ -261,6 +269,57 @@ python tools/check.py
 - 404 页：随机诗句不连续重复、「换一句」可用、`prefers-reduced-motion` 下不淡入；
 - 新增文案不涉及对抗、击打等内容。
 
+### 7. 上线必备：域名与 HTTPS 收敛（避免重复收录）
+
+canonical 统一指向 `https://www.zhouxianglh.bond/`，因此线上必须满足三点，否则同一内容会被搜索引擎按多个 URL 重复抓取、权重被摊薄：
+
+1. **HTTP 一律 301 到 HTTPS**——`http://www.zhouxianglh.bond/` 不得直接返回 200；
+2. **裸域 301 到 www**——`https://zhouxianglh.bond/` 必须跳到 `https://www.zhouxianglh.bond/`；
+3. **建议开启 HSTS**，让浏览器记住只走 HTTPS。
+
+Cloudflare 端（推荐，改完即时生效）：
+
+- SSL/TLS → 边缘证书 → **Always Use HTTPS** 置为 `On`（解决第 1 条）；
+- Rules → Redirect Rules 新增一条 301：`Hostname equals zhouxianglh.bond` → 动态重写到 `https://www.zhouxianglh.bond${uri}`（解决第 2 条）；
+- SSL/TLS → 边缘证书 → **HSTS** 开启（可选，但需先确认第 1、2 条已生效，否则会把访客锁在裸域）。
+
+源站 Nginx 兜底（Cloudflare 关掉代理时仍有效）：
+
+```nginx
+# 1) HTTP → HTTPS
+server {
+    listen 80;
+    server_name zhouxianglh.bond www.zhouxianglh.bond;
+    return 301 https://www.zhouxianglh.bond$request_uri;
+}
+
+# 2) 裸域 → www（HTTPS）
+server {
+    listen 443 ssl;
+    server_name zhouxianglh.bond;
+    # ssl_certificate ...（证书配置略）
+    return 301 https://www.zhouxianglh.bond$request_uri;
+}
+
+# 3) 主站点（www）
+server {
+    listen 443 ssl;
+    server_name www.zhouxianglh.bond;
+    # ... 站点配置
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    error_page 404 /404.html;
+    location = /404.html { internal; }
+    location / { try_files $uri $uri/ =404; }
+}
+```
+
+验证：
+
+```bash
+curl -sI http://www.zhouxianglh.bond/   # 期望 301 + Location: https://www.zhouxianglh.bond/
+curl -sI https://zhouxianglh.bond/      # 期望 301 + Location: https://www.zhouxianglh.bond/
+```
+
 ---
 
 ## 三、本地预览与部署
@@ -296,6 +355,14 @@ location / {
 ---
 
 ## 四、变更记录
+
+### 2026-12-03 · SEO 增强：结构化数据修正 + PWA 清单
+
+- 修正 `guide.html`（双截棍）与 `surfskate.html`（陆地冲浪板）的 BreadcrumbList 语义错误：这两页此前被生成「shell > 文库 > 页面」的面包屑，但它们不属于文库，现改为「shell > 页面」两级；文库正文页保持「shell > 文库 > 页面」三级不变；
+- 为 Article / CreativeWork 结构化数据补充 `image`（社交封面）与 `articleSection`（文库正文 → 文库，双截棍 / 陆地冲浪板 → 各自栏目），`Person` 增加 `url`，面包屑末级改用不含站名后缀的页面标题；
+- 新增 `manifest.json`（PWA 清单）并在每页 `<head>` 增加 `manifest` 链接与 iOS 桌面图标元信息，复用既有 `icon-512.png` / `apple-touch-icon.png`；
+- `tools/seo.py` 升级：`PAGE_KINDS` 第三元由布尔改为面包屑模式（`None` / `direct` / `library`），新增第四元 `articleSection`；
+- README 新增「上线必备：域名与 HTTPS 收敛」一节，说明 Cloudflare 与 Nginx 两套 301 方案（HTTP→HTTPS、裸域→www），避免重复收录。
 
 ### 2026-12-03 · 元信息持久化 + 404
 

@@ -37,16 +37,17 @@ BS, BE = "<!-- seo:start -->", "<!-- seo:end -->"
 MARK_RE = re.compile(re.escape(BS) + r".*?" + re.escape(BE) + r"[ \t]*\n?", re.S)
 HEAD_END = "</head>"
 
-# 页面 → (og:type, schema.org 主类型, 面包屑层级)
+# 页面 → (og:type, schema.org 主类型, 面包屑模式, articleSection)
+# 面包屑模式：None = 不生成；"direct" = shell > 页（两级）；"library" = shell > 文库 > 页（三级）
 PAGE_KINDS = {
-    "index.html": ("website", "WebSite", False),
-    "library.html": ("website", "CollectionPage", False),
-    "tetris.html": ("website", "WebApplication", False),
-    "guide.html": ("article", "Article", True),
-    "surfskate.html": ("article", "Article", True),
-    "404.html": ("website", "WebPage", False),
+    "index.html": ("website", "WebSite", None, None),
+    "library.html": ("website", "CollectionPage", None, None),
+    "tetris.html": ("website", "WebApplication", None, None),
+    "guide.html": ("article", "Article", "direct", "双截棍"),
+    "surfskate.html": ("article", "Article", "direct", "陆地冲浪板"),
+    "404.html": ("website", "WebPage", None, None),
 }
-DEFAULT_KIND = ("article", "CreativeWork", True)
+DEFAULT_KIND = ("article", "CreativeWork", "library", "文库")
 
 
 def load_cfg():
@@ -104,11 +105,12 @@ def library_parts():
     return parts
 
 
-def jsonld(cfg, page, title, desc, canonical, parts):
-    _, ld_type, _ = PAGE_KINDS.get(page, DEFAULT_KIND)
+def jsonld(cfg, page, title, desc, canonical, parts, img):
+    _, ld_type, crumb_mode, section = PAGE_KINDS.get(page, DEFAULT_KIND)
     site = cfg["url"]
-    author = {"@type": "Person", "name": cfg["author"]}
+    author = {"@type": "Person", "name": cfg["author"], "url": site + "/"}
     site_ref = {"@type": "WebSite", "name": cfg["name"], "url": site + "/"}
+    label = title.split(" | ")[0]
     graph = []
 
     if ld_type == "WebSite":
@@ -147,38 +149,49 @@ def jsonld(cfg, page, title, desc, canonical, parts):
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
         })
     elif ld_type == "Article":
-        graph.append({
+        node = {
             "@type": "Article",
             "headline": title,
             "name": title,
             "url": canonical,
             "description": desc,
+            "image": [img],
             "inLanguage": cfg["lang"],
             "author": author,
             "publisher": author,
             "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
             "isPartOf": site_ref,
-        })
+        }
+        if section:
+            node["articleSection"] = section
+        graph.append(node)
     else:
-        graph.append({
+        node = {
             "@type": "CreativeWork",
             "name": title,
             "headline": title,
             "url": canonical,
             "description": desc,
+            "image": [img],
             "inLanguage": cfg["lang"],
             "isPartOf": site_ref,
-        })
+        }
+        if section:
+            node["articleSection"] = section
+        graph.append(node)
 
-    if PAGE_KINDS.get(page, DEFAULT_KIND)[2]:
-        graph.append({
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": cfg["name"], "item": site + "/"},
-                {"@type": "ListItem", "position": 2, "name": "文库", "item": site + "/library.html"},
-                {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
-            ],
-        })
+    if crumb_mode:
+        items = [
+            {"@type": "ListItem", "position": 1, "name": cfg["name"], "item": site + "/"},
+        ]
+        if crumb_mode == "library":
+            items.append(
+                {"@type": "ListItem", "position": 2, "name": "文库", "item": site + "/library.html"}
+            )
+        items.append(
+            {"@type": "ListItem", "position": len(items) + 1, "name": label, "item": canonical}
+        )
+        graph.append({"@type": "BreadcrumbList", "itemListElement": items})
 
     blob = json.dumps(
         {"@context": "https://schema.org", "@graph": graph},
@@ -206,6 +219,10 @@ def build_block(cfg, page, title, desc, parts):
         '<meta name="theme-color" content="%s">' % esc(cfg["themeColor"]),
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        '<link rel="manifest" href="/manifest.json">',
+        '<meta name="apple-mobile-web-app-title" content="%s">' % esc(cfg["name"]),
+        '<meta name="apple-mobile-web-app-capable" content="yes">',
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
         '<link rel="sitemap" type="application/xml" href="/sitemap.xml">',
         '<meta property="og:type" content="%s">' % og_type,
         '<meta property="og:site_name" content="%s">' % esc(cfg["name"]),
@@ -229,7 +246,7 @@ def build_block(cfg, page, title, desc, parts):
     if not noindex:
         lines.append(
             '<script type="application/ld+json">%s</script>'
-            % jsonld(cfg, page, title, desc, canonical, parts)
+            % jsonld(cfg, page, title, desc, canonical, parts, img)
         )
     lines.append(BE)
 
