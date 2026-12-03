@@ -668,6 +668,12 @@
   window.addEventListener('pointerup', stopHold);
   window.addEventListener('blur', stopHold);
 
+  /* 切到后台时松开按键：否则「按住方向键」会在隐藏的标签页里继续跑 70ms 定时器 */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopHold();
+    lastTime = 0; // 回前台时重新计时，避免一帧吃掉整段空白时间
+  });
+
   if (ovBtn) {
     ovBtn.addEventListener('click', function () {
       if (state === 'paused') togglePause();
@@ -683,10 +689,18 @@
   fitBoard();
   fitNext();
 
+  /* 尺寸变化只在一帧内处理一次：resize 事件会连发，
+     fitBoard 要读布局并重设 canvas 尺寸，逐次执行会掉帧 */
+  var resizeTick = false;
   window.addEventListener('resize', function () {
-    fitBoard();
-    fitNext();
-  });
+    if (resizeTick) return;
+    resizeTick = true;
+    requestAnimationFrame(function () {
+      resizeTick = false;
+      fitBoard();
+      fitNext();
+    });
+  }, { passive: true });
 
   if (window.ResizeObserver) {
     new ResizeObserver(function () {

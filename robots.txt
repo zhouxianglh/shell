@@ -1,0 +1,5 @@
+# https://www.zhouxianglh.bond/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://www.zhouxianglh.bond/sitemap.xml

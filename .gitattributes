@@ -1,0 +1,8 @@
+# 统一按 LF 存储，避免在 Windows 上改一行就整文件变红
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
