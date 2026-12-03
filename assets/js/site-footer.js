@@ -19,10 +19,7 @@
   var REPO = 'https://github.com/zhouxianglh/shell';
 
   /* ---- 站点级声明（与具体页面内容无关） ---- */
-  var SITE_DECL = {
-    ai: '本站内容由 AI 生成，仅供参考。',
-    en: "This is zhouxlianglh's server, under development."
-  };
+  var SITE_DECL = "This is zhouxlianglh's server, under development.";
 
   /* ---- 内容级提示（仅内容页展示，首页不出现） ---- */
   var CONTENT_NOTES = [
@@ -31,8 +28,7 @@
   ];
 
   function declParagraphs() {
-    return '<p>' + SITE_DECL.ai + '</p>' +
-           '<p class="en">' + SITE_DECL.en + '</p>';
+    return '<p class="en">' + SITE_DECL + '</p>';
   }
 
   function buildFooter(showDecl, showSafety) {
@@ -46,9 +42,7 @@
 
     if (showDecl) {
       rows.push('    <span class="sf-sep">|</span>');
-      rows.push('    <span class="sf-note">' + SITE_DECL.ai + '</span>');
-      rows.push('    <span class="sf-sep">|</span>');
-      rows.push('    <span class="sf-en">' + SITE_DECL.en + '</span>');
+      rows.push('    <span class="sf-en">' + SITE_DECL + '</span>');
     }
 
     rows.push('    <div class="sf-meta">');
