@@ -1,0 +1,12 @@
+{
+  "name": "shell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "shell 个人静态站点：构建脚本仅做 CSS / JS 压缩（minify），不做打包",
+  "scripts": {
+    "build": "node tools/build.mjs && python tools/seo.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

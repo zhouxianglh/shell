@@ -237,9 +237,12 @@ def check_reachable(all_pages):
 
 
 def check_css_discipline():
-    path = os.path.join(ROOT, "assets/css/style.css")
+    # 检查人工维护的源文件 src/css/style.css，而非构建产物 assets/css/style.css。
+    # 产物经 esbuild 压缩会把 rgba() 优化成 8 位 hex（如 #58a6ff59），
+    # 那是合法的压缩表示，不应按「手写硬编码色值」来判。
+    path = os.path.join(ROOT, "src/css/style.css")
     if not os.path.exists(path):
-        add(ERROR, "style.css", "文件不存在")
+        add(ERROR, "src/css/style.css", "文件不存在")
         return
     css = re.sub(r"/\*.*?\*/", "", read(path), flags=re.S)
     body = re.sub(r":root\{.*?\}", "", css, flags=re.S)
@@ -247,7 +250,7 @@ def check_css_discipline():
     if hexes:
         add(
             WARN,
-            "style.css",
+            "src/css/style.css",
             ":root 之外有 %d 处硬编码色值（如 %s），应改用变量"
             % (len(hexes), hexes[0]),
         )
