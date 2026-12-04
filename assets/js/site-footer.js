@@ -19,7 +19,7 @@
   var REPO = 'https://github.com/zhouxianglh/shell';
 
   /* ---- 站点级声明（与具体页面内容无关） ---- */
-  var SITE_DECL = "This is zhouxlianglh's server, under development.";
+  var SITE_DECL = "This is zhouxianglh's server, under development.";
 
   /* ---- 内容级提示（仅内容页展示，首页不出现） ---- */
   var CONTENT_NOTES = [

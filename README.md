@@ -1,4 +1,4 @@
-# shell
+# 桃花源（Peach Blossom Land）
 
 个人静态站点。首页为极简跳转页，每个功能对应一张卡片，点击进入独立页面；找不到的地址落到一张带随机诗句的 404。
 
@@ -14,7 +14,7 @@
 
 | 项 | 说明 |
 |---|---|
-| 站名 | `shell` |
+| 站名 | `桃花源 Peach Blossom Land`（简称「桃花源」，GitHub 仓库名沿用 `shell`） |
 | 形态 | 纯静态跳转站 + 功能页 + 404 |
 | 视觉 | GitHub 深色风格：深底、细边框、单色强调，等宽字体承担元信息（编号、标签、代码） |
 | 首页 | 极简：站名动效 + 站点声明 + 功能卡，不放任何具体页面的内容介绍或内容级提示 |
@@ -25,11 +25,12 @@
 
 ```
 shell/
-├── index.html              # 首页：shell 站名 + 声明 + 功能卡（跳转）
+├── index.html              # 首页：桃花源站名 + 声明 + 功能卡（跳转）
 ├── 404.html                # 404：大号 404 + 随机诗句（由 Nginx error_page 接管）
 ├── library.html            # 目录页：文库三分部（歌词 / 文章 / 诗词）的阅读目录
 ├── lyrics-baby-blue.html             # 文库正文：Baby Blue（中英对照）
 ├── lyrics-blowing-in-the-wind.html   # 文库正文：答案在风中飘扬（中英对照）
+├── lyrics-dont-look-at-me.html       # 文库正文：你不要那样看着我的眼睛（中文，附音乐播放器）
 ├── prose-corpse-bride-vow.html       # 文库正文：僵尸新娘·求婚词（中英对照）
 ├── prose-kitchen-slogans.html        # 文库正文：下厨房用过的那些 slogan（107 条）
 ├── prose-little-prince.html          # 文库正文：小王子·节选（第 XX / XXI 章）
@@ -52,12 +53,14 @@ shell/
 │   └── check.py            # 提交前自检：结构 / 链接 / 索引 / 缓存 / 可达性
 ├── assets/
 │   ├── css/
-│   │   └── style.css       # 全站唯一样式表（01–07 教学页，08–12 框架 / 首页 / 站尾，13 游戏页，14 文库，15 404）
+│   │   └── style.css       # 全站唯一样式表（01–07 教学页，08–12 框架 / 首页 / 站尾，13 游戏页，14 文库，15 404，16 音乐播放器）
 │   ├── js/
 │   │   ├── main.js         # 章节导航滚动高亮（仅教学页生效）
+│   │   ├── music-player.js # 歌词页悬浮音乐播放器（单曲循环、不可拖动进度）
 │   │   ├── notfound.js     # 404 随机诗句（仅 404 生效）
 │   │   ├── tetris.js       # 俄罗斯方块逻辑与 canvas 渲染（仅游戏页生效）
 │   │   └── site-footer.js  # 站尾与声明组件（全站共用，声明唯一数据源）
+│   ├── audio/              # 歌词页音频（m4a / mp3，按需加载）
 │   └── og-cover.png        # 社交分享封面 1200×630
 ├── .editorconfig           # 统一 UTF-8 / LF / 2 空格缩进
 ├── .gitattributes          # 强制 LF 存储，二进制文件不参与换行转换
@@ -69,11 +72,12 @@ shell/
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
-| 首页 | `index.html` | 站名 `shell`、站点声明、功能卡入口 |
+| 首页 | `index.html` | 站名 `桃花源 Peach Blossom Land`、站点声明、功能卡入口 |
 | 404 | `404.html` | 大号 `404` + 六句古诗词随机显示，附回首页与文库的出口；`noindex`，不进 sitemap |
-| 文库（目录） | `library.html` | 三段目录：歌词 2 篇 / 文章 4 篇 / 诗词 3 组共 31 首，条目按篇名字典顺序，点击进正文页 |
-| 文库 · 歌词 | `lyrics-baby-blue.html` | Badfinger《Baby Blue》，4 段 × 19 组，英文原词在上、中文译句在下 |
-| 文库 · 歌词 | `lyrics-blowing-in-the-wind.html` | 鲍勃·迪伦《答案在风中飘扬》，3 段 × 24 组英文原词在上、中文译句在下 |
+| 文库（目录） | `library.html` | 三段目录：歌词 3 篇 / 文章 4 篇 / 诗词 3 组共 31 首，条目按篇名字典顺序，点击进正文页 |
+| 文库 · 歌词 | `lyrics-baby-blue.html` | Badfinger《Baby Blue》，4 段 × 19 组，英文原词在上、中文译句在下，附悬浮音乐播放器 |
+| 文库 · 歌词 | `lyrics-blowing-in-the-wind.html` | 鲍勃·迪伦《答案在风中飘扬》，3 段 × 24 组英文原词在上、中文译句在下，附悬浮音乐播放器 |
+| 文库 · 歌词 | `lyrics-dont-look-at-me.html` | 蔡琴《你不要那样看着我的眼睛》，2 段中文歌词，附悬浮音乐播放器 |
 | 文库 · 文章 | `prose-corpse-bride-vow.html` | 电影《僵尸新娘》婚礼誓词，4 组中英对照 |
 | 文库 · 文章 | `prose-kitchen-slogans.html` | 下厨房品牌文案 52 条 + 周刊标题 55 条，共 107 条 |
 | 文库 · 文章 | `prose-little-prince.html` | 《小王子》第 XX、XXI 章（玫瑰园与狐狸），对话体 |
@@ -85,7 +89,7 @@ shell/
 | 陆地冲浪板 | `surfskate.html` | 7 节正文：认识陆冲、结构拆解、弹簧桥与 PU 桥、按身高与玩法选购、上手与调校、保养周期、常见问题 |
 | 俄罗斯方块 | `tetris.html` | 10 × 20 棋盘小游戏：七袋随机、幽灵落点、等级提速、本机最高分，键盘与触屏双输入 |
 
-共 15 个页面，其中 14 个进 sitemap（`404.html` 除外）。
+共 16 个页面，其中 15 个进 sitemap（`404.html` 除外）。
 
 ### 站点信息
 
@@ -160,12 +164,23 @@ shell/
 - 「换一句」不会连续抽到同一条；
 - 页面上没有 `#nf-verse` / `#nf-line` / `#nf-by` 时脚本直接退出，不会报错。
 
+**歌词页音乐播放器**由 `assets/js/music-player.js` 提供。音频路径按页面映射在脚本顶部的 `SONGS` 常量里（不塞进 HTML 的 `data-*`），页面只在 `</body>` 前写：
+
+```html
+<div id="music-player"></div>
+<script src="assets/js/music-player.js"></script>
+```
+
+- 音频单曲循环（`audio.loop`）、`preload="none"`（点播放才拉取，不拖慢首屏）、不提供进度条 / 拖动，右侧悬浮一个播放 / 暂停圆形按钮；
+- 新增歌词页带音频时：音频文件放 `assets/audio/`（文件名用 ASCII，如 `baby-blue.m4a`），在 `SONGS` 里加一条 `'页面名.html': { title, src }`；
+- 不是歌词页 / 没有 `#music-player` 时脚本直接退出，不报错。
+
 ### 3. 新增页面
 
-1. 复制 `guide.html` 作为骨架，改 `<title>`（格式：`页面名 | shell`）与 `<meta name="description">`；
+1. 复制 `guide.html` 作为骨架，改 `<title>`（格式：`页面名 | 桃花源`）与 `<meta name="description">`；
 2. 保留 `<link rel="stylesheet" href="assets/css/style.css">`，优先复用现有组件类；交互页（如游戏）把逻辑收敛到 `assets/js/` 下的独立脚本，样式接在 `style.css` 对应分节，不在 HTML 里写内联 `<style>`；
 3. 替换 `<main>` 内容，章节沿用 `.sec-head` + `<span class="sec-no">§ 0X</span>` 结构；页面必须有且只有一个 `<h1>`（视觉上不需要时用 `.sr-only`）；
-4. 面包屑首项指向首页：`<a class="back" href="index.html">&larr; shell</a>`；
+4. 面包屑首项指向首页：`<a class="back" href="index.html">&larr; 桃花源</a>`；
 5. 页尾按上文「组件规范」二选一写法；
 6. 在 `index.html` 的 `.jump-list` 中加一张功能卡：
 
@@ -212,9 +227,9 @@ shell/
 
 结构化数据约定（JSON-LD）：
 
-- 面包屑分三种模式（`PAGE_KINDS` 第三元）：首页 / 文库 / 游戏 / 404 不生成；文库正文页生成「shell > 文库 > 页面」三级；双截棍 / 陆地冲浪板这类独立功能页生成「shell > 页面」两级——独立功能页不属于文库，不能再挂「文库」这一级；
+- 面包屑分三种模式（`PAGE_KINDS` 第三元）：首页 / 文库 / 游戏 / 404 不生成；文库正文页生成「桃花源 > 文库 > 页面」三级；双截棍 / 陆地冲浪板这类独立功能页生成「桃花源 > 页面」两级——独立功能页不属于文库，不能再挂「文库」这一级；
 - Article / CreativeWork 附带 `image`（社交封面）与 `articleSection`（文库正文 → 文库，双截棍 / 陆地冲浪板 → 各自栏目），`Person` 带 `url`；
-- 面包屑末级用不含站名后缀的页面标题（如「诗经 · 十五首」而非「诗经 · 十五首 | shell」）。
+- 面包屑末级用不含站名后缀的页面标题（如「诗经 · 十五首」而非「诗经 · 十五首 | 桃花源」）。
 
 命令：
 
@@ -320,6 +335,21 @@ curl -sI http://www.zhouxianglh.bond/   # 期望 301 + Location: https://www.zho
 curl -sI https://zhouxianglh.bond/      # 期望 301 + Location: https://www.zhouxianglh.bond/
 ```
 
+### 8. 性能：为什么不用构建工具
+
+本站**刻意保持零构建**（无框架、无打包器），在现有规模下构建工具的收益不成立：
+
+- 单页资源量小：`style.css` 35.9 KB（Brotli 后约 11 KB），页面级 JS 各 2–19 KB，图片仅站点级图标。构建工具（Vite / Webpack / esbuild）能省下的体积在 10 KB 量级，却要引入依赖、构建步骤与产物管理，得不偿失；
+- 实测瓶颈在**源站回源延迟**：`https://www.zhouxianglh.bond/` 的 TTFB 约 1.5 s，而 DNS / 建连几乎为 0；Brotli 压缩（`Content-Encoding: br`）已正常开启。也就是说「慢」来自 Cloudflare 边缘到源站 VPS 的网络往返，不是资源体积——构建工具解决不了 TTFB。
+
+真正有效的提速手段（服务器 / Cloudflare 端，仓库无需改动）：
+
+1. **缓存 HTML**：当前 `cf-cache-status: DYNAMIC` 表示每次都回源。用 Cloudflare Cache Rules 给 `.html` 设短缓存（如 1 小时）或全站缓存，命中后 TTFB 可降到约 50 ms；
+2. **保持 Brotli 与长缓存**：静态资源已带 `?v=<hash>`，可放心长缓存；HTML 短缓存或不缓存；
+3. **音频按需加载**：歌词页音频 `preload="none"`，不点播放不下发，不影响首屏与其它页面。
+
+若日后页面或脚本体积明显膨胀，再考虑引入最小化构建（只做 minify），当前没有必要。
+
 ---
 
 ## 三、本地预览与部署
@@ -355,6 +385,14 @@ location / {
 ---
 
 ## 四、变更记录
+
+### 2026-12-04 · 站名更名桃花源 + 歌词页音乐播放器
+
+- 站名由 `shell` 更名为 `桃花源 Peach Blossom Land`（简称「桃花源」）：首页标题 / h1 / 站名、全站标题后缀 `| 桃花源`、`og:site_name`、`apple-mobile-web-app-title`、JSON-LD 与 `manifest.json` 同步更新；GitHub 仓库名沿用 `shell` 不变；
+- 新增歌词页 `lyrics-dont-look-at-me.html`（蔡琴《你不要那样看着我的眼睛》，2 段中文歌词），并在 `library.html` 歌词分部插入为第 3 条（条目序号整体重排为 01–10）；
+- 新增 `assets/js/music-player.js` 与 `style.css` 第 16 节：歌词页右侧悬浮播放器，单曲循环、不可拖动进度、`preload="none"` 按需加载；三个歌词页各接入对应音频（`assets/audio/`，m4a / mp3）；
+- 修正 `site-footer.js` 中 `zhouxlianglh` 拼写为 `zhouxianglh`；
+- 性能结论写入 README「二 · 8」：保持零构建，瓶颈在源站回源延迟（TTFB 约 1.5 s），给出 Cloudflare 缓存 / Brotli / 长缓存建议。
 
 ### 2026-12-03 · SEO 增强：结构化数据修正 + PWA 清单
 

@@ -1,7 +1,7 @@
 {
-  "name": "shell · 个人静态站点",
-  "short_name": "shell",
-  "description": "shell 个人静态站点：歌词、散文、诗词的阅读文库，双截棍与陆地冲浪板教程，以及俄罗斯方块小游戏。",
+  "name": "桃花源 Peach Blossom Land",
+  "short_name": "桃花源",
+  "description": "桃花源（Peach Blossom Land）个人静态站点：歌词、散文、诗词的阅读文库，双截棍与陆地冲浪板教程，以及俄罗斯方块小游戏。",
   "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",
