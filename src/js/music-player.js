@@ -1,13 +1,13 @@
 /* ============================================================
  * 歌词页音乐播放器 · music-player.js
  * ------------------------------------------------------------
- * 仅在歌词页生效（SONGS 里列出的页面）。内联在歌词标题（h1）
- * 旁，点击在「播放 / 暂停」之间切换；音频单曲循环
+ * 仅在歌词页生效（SONGS 里列出的页面）。内联在正文小节标题
+ * （h2）旁，点击在「播放 / 暂停」之间切换；音频单曲循环
  * （audio.loop），不提供进度条、不可拖动进度。
  *
- * 歌词页在标题旁放容器、页尾引脚本：
- *     <div class="hero-title">
- *       <h1><span class="hash">#</span>歌名</h1>
+ * 歌词页在小节标题旁放容器、页尾引脚本：
+ *     <div class="sec-title">
+ *       <h2>歌名</h2>
  *       <div id="music-player"></div>
  *     </div>
  *     <script src="assets/js/music-player.js"></script>
@@ -57,19 +57,13 @@
   glyph.className = 'music-glyph';
   glyph.setAttribute('aria-hidden', 'true');
 
-  var label = document.createElement('span');
-  label.className = 'music-label';
-  label.setAttribute('aria-hidden', 'true');
-
   btn.appendChild(glyph);
   host.appendChild(btn);
-  host.appendChild(label);
 
   function setState(playing) {
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     btn.setAttribute('aria-label', (playing ? '暂停' : '播放') + '《' + song.title + '》');
     btn.title = (playing ? '暂停' : '播放') + '《' + song.title + '》';
-    label.textContent = playing ? '暂停' : '播放';
     if (playing) {
       btn.classList.add('is-playing');
       glyph.textContent = PAUSE;
@@ -96,7 +90,6 @@
   audio.addEventListener('error', function () {
     btn.disabled = true;
     btn.title = '音频不可用';
-    label.textContent = '音频不可用';
   });
 
   setState(false);
