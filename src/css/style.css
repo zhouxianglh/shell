@@ -777,6 +777,24 @@ nav,
   color:var(--text-dim);
 }
 .sf-meta .warn{color:var(--yellow);}
+/* Xray 运行状态指示（首页页脚，由 xray-status.js 注入） */
+.xray-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--text-dim);
+}
+.xs-dot{
+  width:7px;height:7px;
+  flex:0 0 auto;
+  border-radius:50%;
+  background:var(--green);
+}
+.xray-status.is-up .xs-dot{background:var(--green);box-shadow:0 0 0 3px rgba(63,185,80,.14);}
+.xray-status.is-down{color:var(--muted);}
+.xray-status.is-down .xs-dot{background:var(--red);box-shadow:0 0 0 3px rgba(248,81,73,.14);}
 
 /* ============================================================
    11 · 通用补充
