@@ -46,6 +46,7 @@ PAGE_KINDS = {
     "guide.html": ("article", "Article", "direct", "双截棍"),
     "surfskate.html": ("article", "Article", "direct", "陆地冲浪板"),
     "404.html": ("website", "WebPage", None, None),
+    "server-status.html": ("website", "WebPage", None, None),
 }
 DEFAULT_KIND = ("article", "CreativeWork", "library", "文库")
 

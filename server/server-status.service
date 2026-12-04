@@ -1,0 +1,6 @@
+[Unit]
+Description=Collect server / nginx / xray status snapshot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/server-status.sh

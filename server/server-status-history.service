@@ -1,0 +1,6 @@
+[Unit]
+Description=Append a server status history point
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/server-status.sh --record

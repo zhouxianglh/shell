@@ -17,6 +17,7 @@
    14 文库 · 目录页与文章展示（library.html 及各文章页）
    15 404 页（404.html）
    16 歌词页 · 内联音乐播放器（music-player.js）
+   17 服务器状态仪表盘（server-status.html）
 
    约定：颜色 / 字体 / 间距一律取自 01 节变量，
    新增板块请沿用变量，不要硬编码色值。
@@ -777,24 +778,6 @@ nav,
   color:var(--text-dim);
 }
 .sf-meta .warn{color:var(--yellow);}
-/* Xray 运行状态指示（首页页脚，由 xray-status.js 注入） */
-.xray-status{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-family:var(--mono);
-  font-size:11px;
-  color:var(--text-dim);
-}
-.xs-dot{
-  width:7px;height:7px;
-  flex:0 0 auto;
-  border-radius:50%;
-  background:var(--green);
-}
-.xray-status.is-up .xs-dot{background:var(--green);box-shadow:0 0 0 3px rgba(63,185,80,.14);}
-.xray-status.is-down{color:var(--muted);}
-.xray-status.is-down .xs-dot{background:var(--red);box-shadow:0 0 0 3px rgba(248,81,73,.14);}
 
 /* ============================================================
    11 · 通用补充
@@ -1616,5 +1599,64 @@ body.read .crumb{letter-spacing:.06em;}
 @media (prefers-reduced-motion:reduce){
   .music-btn{transition:none;}
   .music-btn.is-playing .music-glyph{animation:none;}
+}
+
+/* ============================================================
+   17 · 服务器状态仪表盘（server-status.html）
+   ------------------------------------------------------------
+   服务状态卡（Nginx / Xray / 服务器）、资源进度条（CPU /
+   内存 / 磁盘 / 负载）与 7 天趋势 SVG 折线图。颜色一律取自
+   01 节变量，状态点绿=运行、红=停止。
+   ============================================================ */
+.dash-main{max-width:1000px;margin:0 auto;padding:0 24px 56px;}
+.dash-sub{color:var(--muted);font-family:var(--mono);font-size:13px;margin-top:4px;}
+.dash-updated{color:var(--text-dim);font-family:var(--mono);font-size:12px;margin-top:8px;}
+
+.dash-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;}
+.dash-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.dc-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.dc-name{font-size:15px;font-weight:600;color:var(--text-strong);}
+.dc-state{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:auto;}
+
+.dash-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--red);}
+.dash-dot.is-up{background:var(--green);box-shadow:0 0 0 3px rgba(63,185,80,.14);}
+.dash-dot.is-down{background:var(--red);box-shadow:0 0 0 3px rgba(248,81,73,.14);}
+
+.dc-rows{display:flex;flex-direction:column;gap:6px;}
+.dc-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.5;}
+.dc-k{color:var(--text-dim);flex:0 0 auto;}
+.dc-v{color:var(--text);font-family:var(--mono);text-align:right;word-break:break-all;}
+
+.dash-res{background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:18px 16px;margin-top:14px;}
+.dash-res h2,
+.dash-chart-wrap h2{font-size:14px;color:var(--text-strong);margin-bottom:14px;}
+.dr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 28px;}
+.dr-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+.dr-val{font-family:var(--mono);color:var(--text);}
+.dr-bar{height:8px;border-radius:4px;background:var(--border-soft);overflow:hidden;}
+.dr-bar span{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .4s ease;}
+
+.dash-chart-wrap{background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:18px 16px;margin-top:14px;}
+.dash-chart{width:100%;}
+.dash-svg{width:100%;height:auto;display:block;}
+.dc-grid{stroke:var(--border-soft);stroke-width:1;}
+.dc-tick{fill:var(--text-dim);font-size:10px;font-family:var(--mono);}
+.dc-line{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;}
+.dc-line-cpu{stroke:var(--blue);}
+.dc-line-mem{stroke:var(--purple);}
+.dc-line-disk{stroke:var(--accent-orange);}
+.dash-empty{color:var(--text-dim);font-family:var(--mono);font-size:13px;padding:24px 0;}
+
+.dash-legend{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);}
+.lg-item{display:inline-flex;align-items:center;gap:6px;}
+.lg-swatch{width:12px;height:3px;border-radius:2px;display:inline-block;}
+.lg-cpu{background:var(--blue);}
+.lg-mem{background:var(--purple);}
+.lg-disk{background:var(--accent-orange);}
+
+@media (max-width:860px){
+  .dash-cards{grid-template-columns:1fr;}
+  .dr-grid{grid-template-columns:1fr;}
+  .dash-main{padding:0 16px 40px;}
 }
 

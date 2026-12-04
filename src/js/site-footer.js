@@ -59,6 +59,26 @@
     return rows.join('\n');
   }
 
+  /* 隐藏入口：连续点击「个人服务器 · 开发中」5 次跳转到服务器状态页。
+   * 不改变视觉，不做明显提示（彩蛋式入口）。 */
+  function bindServerGate() {
+    var warn = document.querySelector('.site-footer .sf-meta .warn');
+    if (!warn || warn.getAttribute('data-gate') === '1') return;
+    warn.setAttribute('data-gate', '1');
+
+    var clicks = 0;
+    var timer = null;
+    warn.addEventListener('click', function () {
+      clicks++;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { clicks = 0; }, 2000);
+      if (clicks >= 5) {
+        clicks = 0;
+        window.location.href = 'server-status.html';
+      }
+    });
+  }
+
   function mount() {
     var footerHost = document.getElementById('site-footer');
     var declHost = document.getElementById('site-decl');
@@ -75,6 +95,7 @@
 
     footerHost.innerHTML = buildFooter(declInFooter, footerHost.hasAttribute('data-safety'));
     footerHost.setAttribute('data-mounted', '1');
+    bindServerGate();
   }
 
   if (document.readyState === 'loading') {

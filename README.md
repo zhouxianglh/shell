@@ -50,6 +50,10 @@ shell/
 │   ├── build.mjs           # 构建：src → assets（压缩）
 │   ├── seo.py              # 元信息同步：SEO 块 / robots / sitemap / 资源版本号
 │   └── check.py            # 提交前自检
+├── server/                 # 服务器端脚本（不随静态站部署，见「服务器状态监控」）
+│   ├── server-status.sh    # 采集服务器 / Nginx / Xray 状态，输出 JSON
+│   ├── server-status.service / .timer            # 实时快照，每 30 秒
+│   └── server-status-history.service / .timer    # 历史采样，每 2 小时
 ├── package.json            # 构建脚本与 devDependency（esbuild）
 ├── .editorconfig           # UTF-8 / LF / 缩进
 ├── .gitattributes          # 二进制文件规则（含音频）
@@ -58,7 +62,7 @@ shell/
 
 ### 页面清单
 
-共 16 个页面，15 个进 sitemap（`404.html` 除外）。
+共 17 个页面，15 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
@@ -78,6 +82,7 @@ shell/
 | 双截棍棍花 | `guide.html` | 8 节教学 |
 | 陆地冲浪板 | `surfskate.html` | 7 节教学 |
 | 俄罗斯方块 | `tetris.html` | 10 × 20 棋盘小游戏 |
+| 服务器状态 | `server-status.html` | 隐藏页：服务器 / Nginx / Xray 运行状态仪表盘；`noindex` |
 
 ---
 
@@ -97,6 +102,7 @@ shell/
 ### 2. 组件规范
 
 - **站尾与声明**：由 `assets/js/site-footer.js` 注入，声明文案只在 `SITE_DECL` 维护一处；页面写法见文件内注释（首页 / 带 `data-safety` 内容页 / 普通内容页三选一）；
+- **隐藏入口（服务器状态页）**：在站尾连续点击「个人服务器 · 开发中，内容可能随时变更」5 次跳转到 `server-status.html`，实现于 `site-footer.js` 的 `bindServerGate()`，不改变视觉、无明示提示；
 - **章节导航高亮**：`main.js`，页面存在 `.nav-inner` 时自动生效；
 - **404 随机诗句**：`notfound.js`，数据在文件顶部 `VERSES`；HTML 里的那句是无脚本兜底，须与 `VERSES[0]` 一致；
 - **歌词页音乐播放器**：`music-player.js`，内联在歌词标题（h1）旁；音频路径按页面映射在 `SONGS` 常量里。默认不播放，点击后单曲循环（`audio.loop`）、`preload="none"`（点播放才拉取）、无进度条不可拖动，再点一次暂停。新增歌词页带音频时：音频放 `assets/audio/`（ASCII 文件名），在 `SONGS` 加一条映射。
@@ -116,7 +122,7 @@ shell/
 - **标记块只读**：`<!-- seo:start -->` 到 `<!-- seo:end -->` 之间是生成物，手改会被覆盖；要改就改 `site.json` 或页面自己的 `title` / `description`，再重跑工具；
 - **工具不写文案**：标题与描述由页面自己决定，工具只做派生；
 - **不写 `<lastmod>`**：静态站无可信变更时间，宁可省略；
-- **`noindex` 页面**（当前只有 `404.html`）不进 sitemap、不写 canonical；
+- **`noindex` 页面**（`404.html`、`server-status.html`）不进 sitemap、不写 canonical；
 - **资源版本号**用内容哈希（md5 前 8 位），内容不变则版本不变；
 - **面包屑分三种**：首页 / 文库 / 游戏 / 404 不生成；文库正文「shell > 文库 > 页面」三级；独立功能页「shell > 页面」两级。
 
@@ -159,4 +165,73 @@ python tools/check.py
 
 覆盖：DOCTYPE / `lang` / viewport / title / description、SEO 块与 canonical、JSON-LD 可解析、容器标签闭合、站内链接与锚点、重复 id、资源版本号与文件哈希一致、sitemap / robots 一致性、可达性、`src/css/style.css` 无硬编码色值。
 
-人工补查：三档宽度无横向滚动；站尾与声明注入正常、首页与 404 不出现内容级提示；游戏页键盘与触屏均可操作；文库页链接真实存在且字典序、诗词页锚点全部命中；404 随机诗句不连续重复；歌词页音乐播放器点击可播放且单曲循环。
+人工补查：三档宽度无横向滚动；站尾与声明注入正常、首页与 404 不出现内容级提示；游戏页键盘与触屏均可操作；文库页链接真实存在且字典序、诗词页锚点全部命中；404 随机诗句不连续重复；歌词页音乐播放器点击可播放且单曲循环；服务器状态页页脚连点 5 次可跳转。
+
+---
+
+## 三、服务器状态监控
+
+站点提供一张**隐藏的服务器状态仪表盘**（`server-status.html`，`noindex`）：展示服务器（CPU / 内存 / 磁盘 / 负载 / 运行时长）、Nginx（版本 / 运行时长 / 活跃连接 / 累计请求）、Xray（运行时长 / 入站监听），以及近 7 天每 2 小时采样的 CPU / 内存 / 磁盘趋势曲线。入口见「二 · 2 组件规范」。
+
+### 原理
+
+浏览器无法直接执行 `systemctl` / 读 `/proc`，因此由服务器端脚本采集后写为静态 JSON，前端 `fetch` 读取：
+
+- `server-status.sh` 采集三类状态，输出到 `/var/www/html/`；
+- 实时快照 `server-status.json`：`server-status.timer` 每 30 秒刷一次，前端每 30 秒拉取；
+- 历史点 `server-status-history.json`（数组，最多 84 点 = 7 天）：`server-status-history.timer` 每 2 小时追加一点；
+- Nginx 需启用 `stub_status`（仅本机可达，见下）才能采到活跃连接与请求计数；
+- 两个 JSON 由 Nginx 设 `Cache-Control: no-store`，保证前端拿到最新值。
+
+**安全边界**：脚本只输出「服务是否运行 / 端口监听 / 负载 / CPU / 内存 / 磁盘 / 运行时长 / 请求计数」等非敏感状态，绝不输出 UUID、密钥、REALITY 私钥、配置文件内容。
+
+### 部署
+
+脚本与单元文件位于仓库 `server/` 目录，**不随静态站部署**（不在网站根），需手动放到服务器：
+
+```bash
+# 1. 上传脚本与单元文件
+scp server/server-status.sh          root@<host>:/tmp/
+scp server/server-status.service      root@<host>:/tmp/
+scp server/server-status.timer        root@<host>:/tmp/
+scp server/server-status-history.service root@<host>:/tmp/
+scp server/server-status-history.timer   root@<host>:/tmp/
+
+# 2. 安装并启用（脚本去 CR、装到 /usr/local/bin，单元到 /etc/systemd/system）
+ssh root@<host> '
+  for f in server-status.sh server-status.service server-status.timer \
+           server-status-history.service server-status-history.timer; do
+    sed -i "s/\r$//" /tmp/$f
+  done
+  install -m 755 /tmp/server-status.sh /usr/local/bin/server-status.sh
+  install -m 644 /tmp/server-status.{service,timer} \
+    /tmp/server-status-history.{service,timer} /etc/systemd/system/
+  systemctl daemon-reload
+  systemctl enable --now server-status.timer server-status-history.timer
+'
+```
+
+### Nginx 配置
+
+站点配置需两处配合（见线上 `https-site.conf`）：
+
+1. 状态 JSON 不缓存：
+
+```nginx
+location = /server-status.json        { try_files $uri =404; add_header Cache-Control "no-store"; }
+location = /server-status-history.json { try_files $uri =404; add_header Cache-Control "no-store"; }
+```
+
+2. `stub_status` 仅本机可达，供脚本采集活跃连接与请求计数：
+
+```nginx
+location = /nginx_status {
+    stub_status;
+    allow 127.0.0.1;
+    deny all;
+}
+```
+
+### 依赖
+
+脚本依赖服务器已安装 `jq`（拼 JSON）、`curl`（读 stub_status）、`ss` / `systemctl` / `ps` / `df` / `awk` / `nproc`。历史点上限在 `server-status.sh` 顶部 `KEEP=84`。

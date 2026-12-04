@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服务器状态 | shell</title>
+<meta name="description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘与负载等资源占用，以及近 7 天每 2 小时采样的趋势曲线。">
+<link rel="stylesheet" href="assets/css/style.css?v=7ebd51cc">
+<!-- seo:start -->
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="zhouxianglh">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-title" content="shell">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="shell">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="服务器状态 | shell">
+<meta property="og:description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘与负载等资源占用，以及近 7 天每 2 小时采样的趋势曲线。">
+<meta property="og:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="shell 个人静态站点 · 终端风格站点封面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="服务器状态 | shell">
+<meta name="twitter:description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘与负载等资源占用，以及近 7 天每 2 小时采样的趋势曲线。">
+<meta name="twitter:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
+<!-- seo:end -->
+</head>
+<body>
+
+<main class="dash-main">
+
+  <div class="hero">
+    <p class="crumb"><a href="index.html">&larr; shell</a></p>
+    <h1>服务器状态</h1>
+    <p class="dash-sub">Nginx · Xray · 系统资源 · 近 7 天趋势（每 2 小时采样）</p>
+    <p class="dash-updated" id="dash-updated">加载中…</p>
+  </div>
+
+  <section class="dash-cards" aria-label="服务状态">
+    <article class="dash-card">
+      <header class="dc-head">
+        <span class="dash-dot" id="ngx-dot"></span>
+        <h2 class="dc-name">Nginx</h2>
+        <span class="dc-state" id="ngx-state">—</span>
+      </header>
+      <div class="dc-rows">
+        <div class="dc-row"><span class="dc-k">版本</span><span class="dc-v" id="ngx-ver">—</span></div>
+        <div class="dc-row"><span class="dc-k">运行时长</span><span class="dc-v" id="ngx-uptime">—</span></div>
+        <div class="dc-row"><span class="dc-k">活跃连接</span><span class="dc-v" id="ngx-conn">—</span></div>
+        <div class="dc-row"><span class="dc-k">累计请求</span><span class="dc-v" id="ngx-req">—</span></div>
+      </div>
+    </article>
+
+    <article class="dash-card">
+      <header class="dc-head">
+        <span class="dash-dot" id="xray-dot"></span>
+        <h2 class="dc-name">Xray</h2>
+        <span class="dc-state" id="xray-state">—</span>
+      </header>
+      <div class="dc-rows">
+        <div class="dc-row"><span class="dc-k">运行时长</span><span class="dc-v" id="xray-uptime">—</span></div>
+        <div class="dc-row"><span class="dc-k">入站</span><span class="dc-v" id="xray-inbounds">—</span></div>
+      </div>
+    </article>
+
+    <article class="dash-card">
+      <header class="dc-head">
+        <span class="dash-dot" id="srv-dot"></span>
+        <h2 class="dc-name">服务器</h2>
+        <span class="dc-state" id="srv-state">—</span>
+      </header>
+      <div class="dc-rows">
+        <div class="dc-row"><span class="dc-k">主机名</span><span class="dc-v" id="srv-host">—</span></div>
+        <div class="dc-row"><span class="dc-k">系统运行</span><span class="dc-v" id="srv-uptime">—</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="dash-res">
+    <h2>系统资源</h2>
+    <div class="dr-grid">
+      <div class="dr-item">
+        <div class="dr-label"><span>CPU</span><span class="dr-val" id="res-cpu-val">—</span></div>
+        <div class="dr-bar"><span id="res-cpu-bar"></span></div>
+      </div>
+      <div class="dr-item">
+        <div class="dr-label"><span>内存</span><span class="dr-val" id="res-mem-val">—</span></div>
+        <div class="dr-bar"><span id="res-mem-bar"></span></div>
+      </div>
+      <div class="dr-item">
+        <div class="dr-label"><span>磁盘</span><span class="dr-val" id="res-disk-val">—</span></div>
+        <div class="dr-bar"><span id="res-disk-bar"></span></div>
+      </div>
+      <div class="dr-item">
+        <div class="dr-label"><span>负载（1/5/15 分钟）</span><span class="dr-val" id="res-load">—</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-chart-wrap">
+    <h2>近 7 天趋势</h2>
+    <div id="dash-chart" class="dash-chart"></div>
+    <div class="dash-legend">
+      <span class="lg-item"><i class="lg-swatch lg-cpu"></i>CPU %</span>
+      <span class="lg-item"><i class="lg-swatch lg-mem"></i>内存 %</span>
+      <span class="lg-item"><i class="lg-swatch lg-disk"></i>磁盘 %</span>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/site-footer.js?v=158ff354"></script>
+<script src="assets/js/server-status.js?v=255dc51b"></script>
+</body>
+</html>

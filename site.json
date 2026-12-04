@@ -8,7 +8,7 @@
   "ogImage": "/assets/og-cover.png",
   "ogImageAlt": "shell 个人静态站点 · 终端风格站点封面",
   "assetGlobs": ["assets/css/*.css", "assets/js/*.js"],
-  "noindex": ["404.html"],
+  "noindex": ["404.html", "server-status.html"],
   "sitemapDefaults": ["0.6", "yearly"],
   "sitemap": {
     "index.html": ["1.0", "weekly"],
