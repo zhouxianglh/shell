@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>服务器状态 | shell</title>
-<meta name="description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘与负载等资源占用，以及近 7 天每 2 小时采样的趋势曲线。">
+<meta name="description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘资源占用，服务器运行时长与最近重启时间，以及近 7 天每 2 小时采样的趋势曲线。">
 <link rel="stylesheet" href="assets/css/style.css?v=7ebd51cc">
 <!-- seo:start -->
 <meta name="robots" content="noindex,follow">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="shell">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="服务器状态 | shell">
-<meta property="og:description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘与负载等资源占用，以及近 7 天每 2 小时采样的趋势曲线。">
+<meta property="og:description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘资源占用，服务器运行时长与最近重启时间，以及近 7 天每 2 小时采样的趋势曲线。">
 <meta property="og:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="shell 个人静态站点 · 终端风格站点封面">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="服务器状态 | shell">
-<meta name="twitter:description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘与负载等资源占用，以及近 7 天每 2 小时采样的趋势曲线。">
+<meta name="twitter:description" content="个人服务器运行状态仪表盘：Nginx、Xray 服务状态，CPU、内存、磁盘资源占用，服务器运行时长与最近重启时间，以及近 7 天每 2 小时采样的趋势曲线。">
 <meta name="twitter:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
 <!-- seo:end -->
 </head>
@@ -79,7 +79,8 @@
       </header>
       <div class="dc-rows">
         <div class="dc-row"><span class="dc-k">主机名</span><span class="dc-v" id="srv-host">—</span></div>
-        <div class="dc-row"><span class="dc-k">系统运行</span><span class="dc-v" id="srv-uptime">—</span></div>
+        <div class="dc-row"><span class="dc-k">运行时长</span><span class="dc-v" id="srv-uptime">—</span></div>
+        <div class="dc-row"><span class="dc-k">最近重启</span><span class="dc-v" id="srv-boot">—</span></div>
       </div>
     </article>
   </section>
@@ -99,9 +100,6 @@
         <div class="dr-label"><span>磁盘</span><span class="dr-val" id="res-disk-val">—</span></div>
         <div class="dr-bar"><span id="res-disk-bar"></span></div>
       </div>
-      <div class="dr-item">
-        <div class="dr-label"><span>负载（1/5/15 分钟）</span><span class="dr-val" id="res-load">—</span></div>
-      </div>
     </div>
   </section>
 
@@ -120,6 +118,6 @@
 <div id="site-footer"></div>
 
 <script src="assets/js/site-footer.js?v=158ff354"></script>
-<script src="assets/js/server-status.js?v=255dc51b"></script>
+<script src="assets/js/server-status.js?v=bba7edfe"></script>
 </body>
 </html>

@@ -1,20 +1,19 @@
 /* ============================================================
  * 服务器状态仪表盘 · server-status.js
  * ------------------------------------------------------------
- * 仅在 server-status.html 生效。fetch 服务器端生成的 JSON：
- *   /server-status.json          实时快照（30s 刷新）
- *   /server-status-history.json  近 7 天历史点（2h 采样，5min 刷新）
+ * 仅在 server-status.html 生效。页面打开时各 fetch 一次：
+ *   /server-status.json          最近一次采样快照
+ *   /server-status-history.json  近 7 天历史点（2h 采样）
+ * 不做自动刷新——读取最近一次采样数据即可，避免额外请求。
  *
  * 渲染服务状态卡（Nginx / Xray / 服务器）、资源进度条（CPU /
- * 内存 / 磁盘 / 负载）与 SVG 趋势折线图。失败时静默保留旧值。
+ * 内存 / 磁盘）与 SVG 趋势折线图。失败时静默保留占位符。
  * ============================================================ */
 (function () {
   'use strict';
 
   var LIVE_URL = '/server-status.json';
   var HIST_URL = '/server-status-history.json';
-  var LIVE_INTERVAL = 30000;   // 实时 30s
-  var HIST_INTERVAL = 300000;  // 历史 5min
 
   function $(id) { return document.getElementById(id); }
 
@@ -100,6 +99,7 @@
     setText('srv-state', srv.hostname ? '在线' : '—');
     setText('srv-host', srv.hostname || '—');
     setText('srv-uptime', fmtUptime(srv.uptimeSeconds));
+    setText('srv-boot', srv.bootTime ? fmtTime(srv.bootTime) : '—');
 
     setText('res-cpu-val', srv.cpuPercent == null ? '—' : srv.cpuPercent + '%');
     setBar('res-cpu-bar', srv.cpuPercent);
@@ -111,11 +111,6 @@
       ? srv.disk.percent + '%（' + fmtBytes(srv.disk.usedKb) + ' / ' + fmtBytes(srv.disk.totalKb) + '）'
       : '—');
     setBar('res-disk-bar', srv.disk && srv.disk.percent);
-    if (srv.loadAvg) {
-      setText('res-load', srv.loadAvg.map(function (v) {
-        return Math.round(v * 100) / 100;
-      }).join(' / '));
-    }
   }
 
   function buildChart(points) {
@@ -189,18 +184,6 @@
 
     loadLive();
     loadHistory();
-
-    var liveTimer = null;
-    function startLive() { if (!liveTimer) liveTimer = setInterval(loadLive, LIVE_INTERVAL); }
-    function stopLive() { if (liveTimer) { clearInterval(liveTimer); liveTimer = null; } }
-
-    setInterval(loadHistory, HIST_INTERVAL);
-    startLive();
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { stopLive(); }
-      else { loadLive(); startLive(); }
-    });
   }
 
   if (document.readyState === 'loading') {

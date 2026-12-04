@@ -9,8 +9,8 @@
 #   server-status.timer          每 30 秒 → 实时快照
 #   server-status-history.timer  每 2 小时 → 历史点（保留 84 点 = 7 天）
 #
-# 安全边界：只输出非敏感状态（服务是否运行 / 端口监听 / 负载 / CPU / 内存 /
-# 磁盘 / 运行时长 / 请求计数），绝不输出 UUID、密钥、配置文件内容。
+# 安全边界：只输出非敏感状态（服务是否运行 / 端口监听 / CPU / 内存 / 磁盘 /
+# 运行时长 / 重启时间 / 请求计数），绝不输出 UUID、密钥、配置文件内容。
 set -u
 
 WEBROOT=/var/www/html
@@ -50,7 +50,7 @@ svc_uptime() {
 port_open() { ss -tlnH "sport = :$1" 2>/dev/null | grep -q LISTEN && printf "true" || printf "false"; }
 
 collect() {
-  local ts host up cpu l1 l5 l15 mem_total mem_avail mem_used mem_pct
+  local ts host up boot_epoch boot_iso cpu mem_total mem_avail mem_used mem_pct
   local d_total d_used d_pct
   local n_state n_up n_uptime n_ver n_active n_acc n_handled n_reqs sn
   local x_state x_up x_uptime x_r x_h
@@ -58,9 +58,9 @@ collect() {
   ts=$(now_iso)
   host=$(hostname)
   up=$(awk '{printf "%.0f", $1}' /proc/uptime)
+  boot_epoch=$(awk '/^btime/{print $2}' /proc/stat | head -1)
+  boot_iso=$(date -u -d "@${boot_epoch:-0}" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || true)
   cpu=$(cpu_percent)
-
-  l1=$(awk '{print $1}' /proc/loadavg); l5=$(awk '{print $2}' /proc/loadavg); l15=$(awk '{print $3}' /proc/loadavg)
 
   # 内存（kB）
   mem_total=$(awk '/MemTotal:/{print $2}' /proc/meminfo)
@@ -95,7 +95,7 @@ collect() {
 
   jq -n \
     --arg ts "$ts" --arg host "$host" --argjson up "$up" \
-    --argjson cpu "$cpu" --argjson l1 "$l1" --argjson l5 "$l5" --argjson l15 "$l15" \
+    --arg bootIso "$boot_iso" --argjson cpu "$cpu" \
     --argjson memTotal "$mem_total" --argjson memUsed "$mem_used" --argjson memPct "$mem_pct" \
     --argjson dTotal "$d_total" --argjson dUsed "$d_used" --argjson dPct "$d_pct" \
     --argjson nUp "$n_up" --arg nState "$n_state" --argjson nUptime "$n_uptime" --arg nVer "$n_ver" \
@@ -104,7 +104,7 @@ collect() {
     --argjson xR "$x_r" --argjson xH "$x_h" \
     '{updatedAt:$ts,
       server:{hostname:$host, uptimeSeconds:$up, cpuPercent:$cpu,
-              loadAvg:[$l1,$l5,$l15],
+              bootTime:(if $bootIso=="" then null else $bootIso end),
               mem:{totalKb:$memTotal, usedKb:$memUsed, percent:$memPct},
               disk:{totalKb:$dTotal, usedKb:$dUsed, percent:$dPct}},
       nginx:{running:$nUp, state:$nState, uptimeSeconds:$nUptime,
@@ -119,7 +119,7 @@ collect() {
 
 record_point() {
   local full="$1" point
-  point=$(printf '%s' "$full" | jq -c '{t:.updatedAt, cpu:.server.cpuPercent, mem:.server.mem.percent, disk:.server.disk.percent, load1:.server.loadAvg[0], xray:.xray.running, nginx:.nginx.running}')
+  point=$(printf '%s' "$full" | jq -c '{t:.updatedAt, cpu:.server.cpuPercent, mem:.server.mem.percent, disk:.server.disk.percent, xray:.xray.running, nginx:.nginx.running}')
   if [ -f "$HIST" ]; then
     jq -c --argjson p "$point" ". + [\$p] | .[-$KEEP:]" "$HIST" > "$HIST.tmp" && mv "$HIST.tmp" "$HIST"
   else

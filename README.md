@@ -171,19 +171,19 @@ python tools/check.py
 
 ## 三、服务器状态监控
 
-站点提供一张**隐藏的服务器状态仪表盘**（`server-status.html`，`noindex`）：展示服务器（CPU / 内存 / 磁盘 / 负载 / 运行时长）、Nginx（版本 / 运行时长 / 活跃连接 / 累计请求）、Xray（运行时长 / 入站监听），以及近 7 天每 2 小时采样的 CPU / 内存 / 磁盘趋势曲线。入口见「二 · 2 组件规范」。
+站点提供一张**隐藏的服务器状态仪表盘**（`server-status.html`，`noindex`）：展示服务器（CPU / 内存 / 磁盘 / 运行时长 / 最近重启）、Nginx（版本 / 运行时长 / 活跃连接 / 累计请求）、Xray（运行时长 / 入站监听），以及近 7 天每 2 小时采样的 CPU / 内存 / 磁盘趋势曲线。入口见「二 · 2 组件规范」。
 
 ### 原理
 
 浏览器无法直接执行 `systemctl` / 读 `/proc`，因此由服务器端脚本采集后写为静态 JSON，前端 `fetch` 读取：
 
 - `server-status.sh` 采集三类状态，输出到 `/var/www/html/`；
-- 实时快照 `server-status.json`：`server-status.timer` 每 30 秒刷一次，前端每 30 秒拉取；
+- 实时快照 `server-status.json`：`server-status.timer` 每 30 秒刷一次，前端打开页面时读取最近一次采样数据（不自动刷新）；
 - 历史点 `server-status-history.json`（数组，最多 84 点 = 7 天）：`server-status-history.timer` 每 2 小时追加一点；
 - Nginx 需启用 `stub_status`（仅本机可达，见下）才能采到活跃连接与请求计数；
 - 两个 JSON 由 Nginx 设 `Cache-Control: no-store`，保证前端拿到最新值。
 
-**安全边界**：脚本只输出「服务是否运行 / 端口监听 / 负载 / CPU / 内存 / 磁盘 / 运行时长 / 请求计数」等非敏感状态，绝不输出 UUID、密钥、REALITY 私钥、配置文件内容。
+**安全边界**：脚本只输出「服务是否运行 / 端口监听 / CPU / 内存 / 磁盘 / 运行时长 / 重启时间 / 请求计数」等非敏感状态，绝不输出 UUID、密钥、REALITY 私钥、配置文件内容。
 
 ### 部署
 
