@@ -238,3 +238,35 @@ location = /nginx_status {
 ### 依赖
 
 脚本依赖服务器已安装 `jq`（拼 JSON）、`curl`（读 stub_status）、`ss` / `systemctl` / `ps` / `df` / `awk` / `nproc`。历史点上限在 `server-status.sh` 顶部 `KEEP=84`。
+
+---
+
+## 四、服务器与 CDN 配置
+
+以下配置作用于**服务器端 / Cloudflare**，不在仓库的静态文件中，改动需登录服务器或 Cloudflare 控制台（详见线上 `https-site.conf`）。
+
+### 1. 缓存策略
+
+- **源站 Nginx**（`https-site.conf`）：
+  - `css|js|svg|ico|webmanifest|woff2` → `max-age=31536000, immutable`（文件名带内容哈希，可安全长缓存）；
+  - 内容型资源（`png|jpe?g|gif|webp|avif|m4a|mp3|aac|ogg|wav|flac|pdf|md|docx?|xlsx?|pptx?|zip|txt`）→ `max-age=31536000`；
+  - 其余走 `location /`：`max-age=0, s-maxage=300`（HTML 由 CDN 缓存 5 分钟，浏览器不缓存）。
+- **Cloudflare 缓存规则**：默认缓存列表不含 `m4a`、`md` 等扩展名，已通过 Cache Rule（`http_request_cache_settings` 阶段）将音乐 / 文档 / 图片扩展名统一设为 `cache: true`。
+- **注意**：缓存期 1 年且文件名固定，更新资源后需在 Cloudflare 手动 Purge Cache 才即时生效。
+
+### 2. 防盗链（Hotlink Protection）
+
+双层防护，防止把本站当 OSS 外链：
+
+- **Nginx 源站层**：对内容型资源（图片 / 音频 / 文档）加 `valid_referers none blocked server_names ~\.zhouxianglh\.bond`——第三方域名盗链返回 `403`，空 Referer（直接输 URL、收藏夹、隐私模式、爬虫）放行；CSS / JS 不受影响。
+- **Cloudflare 层**：Hotlink Protection 开启（仅保护图片，音频 / 文档靠 Nginx 层兜底）。
+
+### 3. Markdown MIME 映射
+
+Nginx 默认 `mime.types` 不含 `.md`，浏览器会以 `application/octet-stream` 直接下载。已在 `mime.types` 补充：
+
+```nginx
+text/markdown                                     md;
+```
+
+此后 `assets/docs/` 下的 `.md` 文件返回 `Content-Type: text/markdown`，可在浏览器在线预览。
