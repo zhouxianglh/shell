@@ -644,8 +644,8 @@ nav,
 .jump-list{
   width:100%;
   margin-top:clamp(24px,4.5vh,38px);
-  display:flex;
-  flex-direction:column;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
 }
 .jump-card{
@@ -653,6 +653,7 @@ nav,
   align-items:center;
   gap:13px;
   padding:15px 16px;
+  min-width:0;
   border:1px solid var(--border);
   border-radius:8px;
   background:var(--bg-elev);
@@ -812,6 +813,7 @@ nav,
    ============================================================ */
 @media (max-width:860px){
   .jump-main{padding:44px 18px 40px;}
+  .jump-list{grid-template-columns:1fr;}
   .shell-mark{font-size:clamp(46px,15vw,72px);}
   .shell-tag{font-size:10.5px;letter-spacing:.14em;}
   .decl{padding:14px 15px;}

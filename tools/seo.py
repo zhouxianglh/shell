@@ -45,6 +45,7 @@ PAGE_KINDS = {
     "tetris.html": ("website", "WebApplication", None, None),
     "guide.html": ("article", "Article", "direct", "双截棍"),
     "surfskate.html": ("article", "Article", "direct", "陆地冲浪板"),
+    "psoriasis.html": ("article", "Article", "direct", "银屑病"),
     "404.html": ("website", "WebPage", None, None),
     "server-status.html": ("website", "WebPage", None, None),
 }

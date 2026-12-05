@@ -1,6 +1,6 @@
 # shell
 
-个人静态站点：首页为极简跳转页，功能页（文库、双截棍、陆地冲浪板、俄罗斯方块）各自独立，找不到的地址落到一张带随机诗句的 404。
+个人静态站点：首页为极简跳转页，功能页（文库、双截棍、陆地冲浪板、俄罗斯方块、银屑病科普）各自独立，找不到的地址落到一张带随机诗句的 404。
 
 技术形态：HTML + CSS + 原生 JS，纯静态。开发态源码在 `src/`，构建时仅做压缩（minify）输出到 `assets/`，产物入库、随仓库部署。
 
@@ -32,6 +32,7 @@ shell/
 ├── guide.html              # 功能页：双截棍棍花教学
 ├── surfskate.html          # 功能页：陆地冲浪板
 ├── tetris.html             # 功能页：俄罗斯方块小游戏
+├── psoriasis.html          # 功能页：银屑病科普（含附件下载）
 ├── site.json               # 站点常量：域名、站名、OG 封面、sitemap 优先级、noindex
 ├── robots.txt / sitemap.xml # 由 tools/seo.py 生成，勿手改
 ├── manifest.json           # PWA 清单（站名 / 图标 / 主题色 / 启动方式）
@@ -45,6 +46,7 @@ shell/
 │   ├── css/style.css       # 由 src/css 压缩生成
 │   ├── js/*.js             # 由 src/js 压缩生成
 │   ├── audio/*.m4a|mp3     # 歌词页音频（必须随部署下发）
+│   ├── docs/               # 页面附件：指南 PDF / 诊疗记录 MD
 │   └── og-cover.png        # 社交分享封面 1200×630
 ├── tools/
 │   ├── build.mjs           # 构建：src → assets（压缩）
@@ -62,7 +64,7 @@ shell/
 
 ### 页面清单
 
-共 17 个页面，15 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
+共 18 个页面，16 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
@@ -82,6 +84,7 @@ shell/
 | 双截棍棍花 | `guide.html` | 8 节教学 |
 | 陆地冲浪板 | `surfskate.html` | 7 节教学 |
 | 俄罗斯方块 | `tetris.html` | 10 × 20 棋盘小游戏 |
+| 银屑病科普 | `psoriasis.html` | 依据 2023 版指南：诱因 / 治疗 / 药物 / 副作用，附个案解析与附件下载 |
 | 服务器状态 | `server-status.html` | 隐藏页：服务器 / Nginx / Xray 运行状态仪表盘；`noindex` |
 
 ---
