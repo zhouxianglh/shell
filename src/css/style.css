@@ -84,13 +84,6 @@ a:hover{text-decoration:underline;}
 }
 .crumb .slash{color:var(--text-ghost);}
 .crumb .repo{color:var(--blue);}
-/* 二级/三级页头部标题前的流光图标，尺寸跟随 h1，不动标题原有样式 */
-.hero-logo{
-  align-self:center;
-  width:.86em;
-  height:.86em;
-  margin-right:.06em;
-}
 .crumb .tag{
   margin-left:8px;
   border:1px solid var(--border);
@@ -550,26 +543,13 @@ nav,
   z-index:-1;
   pointer-events:none;
 }
-/* 流光品牌图标：首页 logo 与二级/三级页头部共用同一套渐变、mask 和节奏。
-   页面里只挂一个 .sheen-mark，避免出现两套独立动画相互错位。 */
-.sheen-mark{
-  flex:0 0 auto;
-  background:linear-gradient(100deg,
-    var(--text-strong) 0%,
-    var(--blue) 26%,
-    var(--purple) 50%,
-    var(--text-strong) 74%,
-    var(--text-strong) 100%);
-  background-size:10em 100%;
-  -webkit-mask:url("../icons/mark-white.svg") center / contain no-repeat;
-  mask:url("../icons/mark-white.svg") center / contain no-repeat;
-  animation:shell-sheen 9s linear infinite;
-}
 .shell-logo{
   align-self:center;
   height:.86em;
   width:.86em;
   margin-right:.18em;
+  flex:0 0 auto;
+  border-radius:.16em;
 }
 .shell-prompt{
   font-size:.4em;
@@ -585,18 +565,17 @@ nav,
     var(--blue) 26%,
     var(--purple) 50%,
     var(--text-strong) 74%,
-    var(--text-strong) 100%);
-  background-size:10em 100%;
+    var(--blue) 100%);
+  background-size:260% 100%;
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
   color:transparent;
   animation:shell-sheen 9s linear infinite;
 }
-/* 用 em 绝对位移，图标与文字的渐变相位始终一致，不会两套动画错位 */
 @keyframes shell-sheen{
-  0%{background-position:0em 50%;}
-  100%{background-position:-10em 50%;}
+  0%{background-position:0% 50%;}
+  100%{background-position:260% 50%;}
 }
 .shell-caret{
   display:inline-block;
@@ -857,10 +836,9 @@ nav,
 @media (prefers-reduced-motion:reduce){
   /* 平滑滚动也算动效，一并关掉 */
   html{scroll-behavior:auto;}
-  .shell-word,
-  .sheen-mark{
+  .shell-word{
     animation:none;
-    background-position:0em 50%;
+    background-position:0% 50%;
   }
   .shell-caret{
     animation:none;
