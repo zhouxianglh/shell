@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桃花源 PeachGallery · 功能说明与下载 | shell</title>
+<meta name="description" content="桃花源 PeachGallery：基于 Jetpack Compose 的 Android 本地相册与视频播放器。整理图片浏览、幻灯片、视频播放与重复图片清理四项功能，附开源地址与 1.0 版 APK 下载。">
+<link rel="stylesheet" href="assets/css/style.css?v=41d3ffd9">
+<!-- seo:start -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://www.zhouxianglh.bond/tools-image-android.html">
+<meta name="author" content="zhouxianglh">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-title" content="shell">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="shell">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="桃花源 PeachGallery · 功能说明与下载 | shell">
+<meta property="og:description" content="桃花源 PeachGallery：基于 Jetpack Compose 的 Android 本地相册与视频播放器。整理图片浏览、幻灯片、视频播放与重复图片清理四项功能，附开源地址与 1.0 版 APK 下载。">
+<meta property="og:url" content="https://www.zhouxianglh.bond/tools-image-android.html">
+<meta property="og:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="shell 个人静态站点 · 终端风格站点封面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="桃花源 PeachGallery · 功能说明与下载 | shell">
+<meta name="twitter:description" content="桃花源 PeachGallery：基于 Jetpack Compose 的 Android 本地相册与视频播放器。整理图片浏览、幻灯片、视频播放与重复图片清理四项功能，附开源地址与 1.0 版 APK 下载。">
+<meta name="twitter:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"桃花源 PeachGallery · 功能说明与下载 | shell","name":"桃花源 PeachGallery · 功能说明与下载 | shell","url":"https://www.zhouxianglh.bond/tools-image-android.html","description":"桃花源 PeachGallery：基于 Jetpack Compose 的 Android 本地相册与视频播放器。整理图片浏览、幻灯片、视频播放与重复图片清理四项功能，附开源地址与 1.0 版 APK 下载。","image":["https://www.zhouxianglh.bond/assets/og-cover.png"],"inLanguage":"zh-CN","author":{"@type":"Person","name":"zhouxianglh","url":"https://www.zhouxianglh.bond/"},"publisher":{"@type":"Person","name":"zhouxianglh","url":"https://www.zhouxianglh.bond/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.zhouxianglh.bond/tools-image-android.html"},"isPartOf":{"@type":"WebSite","name":"shell","url":"https://www.zhouxianglh.bond/"},"articleSection":"开源工具"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"shell","item":"https://www.zhouxianglh.bond/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://www.zhouxianglh.bond/tools.html"},{"@type":"ListItem","position":3,"name":"桃花源 PeachGallery · 功能说明与下载","item":"https://www.zhouxianglh.bond/tools-image-android.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+<!-- ===== 头部 ===== -->
+<header class="hero">
+  <div class="crumb">
+    <a class="back" href="index.html">&larr; shell</a>
+    <span class="slash">/</span>
+    <a href="tools.html">tools</a>
+    <span class="slash">/</span>
+    <span class="repo">image-android</span>
+    <span class="slash">/</span>
+    <span>README.md</span>
+    <span class="tag">public · open source</span>
+  </div>
+  <h1><span class="hash">#</span>桃花源 · PeachGallery</h1>
+  <p class="hero-desc">一款基于 <strong>Jetpack Compose</strong> 的 Android 本地相册与视频播放器。所有媒体都来自设备本机存储，<strong>不上传云端</strong>。<br>本页功能说明整理自项目 README，开源地址与下载链接指向官方仓库。</p>
+  <div class="stats">
+    <span><span class="dot"></span>平台：<b>Android 13+（minSdk 33）</b></span>
+    <span>技术：<b>Kotlin · Compose · Media3</b></span>
+    <span>最新版本：<b>1.0</b></span>
+    <span>许可：<b>Apache 2.0</b></span>
+  </div>
+</header>
+
+<!-- ===== 导航 ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#features">01 功能说明</a>
+    <a href="#env">02 环境与权限</a>
+    <a href="#source">03 开源地址</a>
+    <a href="#download">04 版本下载</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== 01 功能说明 ===== -->
+<section id="features">
+  <div class="sec-head">
+    <span class="sec-no">§ 01</span>
+    <h2>功能说明</h2>
+    <p class="sec-lede">按 README 的四组能力整理：浏览、幻灯片、视频播放与重复图片清理。</p>
+  </div>
+
+  <h3><span class="mono">browse</span>图片与视频浏览</h3>
+  <ul class="plain">
+    <li>底部导航在「图片 / 视频」两个标签间切换，按文件夹分组展示，文件夹卡片列数可调（2～5 列）。</li>
+    <li>媒体网格列数可调（1～8 列），支持按创建时间、修改时间、文件大小排序（升序 / 降序），图片还可按天分组显示。</li>
+    <li>图片查看器支持捏合缩放与拖动；视频使用 ExoPlayer 播放。</li>
+  </ul>
+
+  <h3><span class="mono">slide</span>图片幻灯片</h3>
+  <ul class="plain">
+    <li>播放间隔可调（2～30 秒），可配背景音乐；播放顺序有<strong>顺序循环 / 随机</strong>两种，由底部模式按钮切换。</li>
+    <li>底部菜单：上一张 / 播放暂停 / 下一张 / 播放模式 / 移动 / 删除。</li>
+    <li>设置按钮在左上角，退出在右上角；删除只弹出一次 Android 系统确认。</li>
+    <li>支持把图片移动到指定相册。</li>
+  </ul>
+
+  <h3><span class="mono">video</span>视频播放</h3>
+  <ul class="plain">
+    <li><strong>画面完整显示</strong>：按视频宽高比等比缩放，整帧可见，不裁剪、不拉伸，多余区域留黑边。</li>
+    <li>播放模式三种：<strong>单个循环 / 顺序循环 / 随机</strong>，点模式按钮依次切换，图标随之变化。</li>
+    <li>白色窄进度条可拖动跳转；左右滑动画面快进 / 快退。</li>
+    <li>上下滑动调亮度 / 音量，支持视频截图、横竖屏切换。</li>
+    <li>截图按钮在右上角，设置按钮在左上角；删除确认后从播放列表移除该文件并继续按当前模式播放。</li>
+  </ul>
+
+  <h3><span class="mono">clean</span>重复图片清理</h3>
+  <ul class="plain">
+    <li>基于<strong>感知哈希</strong>扫描相似图片，按组展示，勾选后批量删除，也可忽略指定分组。</li>
+  </ul>
+</section>
+
+<!-- ===== 02 环境与权限 ===== -->
+<section id="env">
+  <div class="sec-head">
+    <span class="sec-no">§ 02</span>
+    <h2>环境与权限</h2>
+    <p class="sec-lede">安装与自行构建时需要注意的版本要求，以及各权限的实际用途。</p>
+  </div>
+
+  <h3><span class="mono">build</span>技术栈与构建</h3>
+  <ul class="plain">
+    <li>Kotlin + Jetpack Compose + Material 3；AndroidX Media3（ExoPlayer）播放视频；Coil 加载图片与缩略图；ExifInterface 读取元信息；Kotlin 协程。</li>
+    <li>Gradle 8.13，JDK 17；Android SDK Platform 35；设备 / 模拟器需 Android 13（API 33）及以上（minSdk 33，targetSdk 35）。</li>
+    <li>仓库未包含 gradlew，命令行构建需用本机 Gradle 8.13：<code>gradle assembleDebug</code> / <code>gradle assembleRelease</code>。release 复用 debug 签名，仅适合本地安装测试。</li>
+  </ul>
+
+  <h3><span class="mono">perm</span>权限说明</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>权限</th><th>用途</th></tr>
+      <tr><td class="mono">READ_MEDIA_IMAGES / VIDEO / AUDIO</td><td>读取本机图片、视频和幻灯片背景音乐。</td></tr>
+      <tr><td class="mono">MANAGE_EXTERNAL_STORAGE</td><td>把媒体文件移动到其他相册（重命名磁盘文件）。首次启动会引导授权；不授权不影响浏览和播放。</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 03 开源地址 ===== -->
+<section id="source">
+  <div class="sec-head">
+    <span class="sec-no">§ 03</span>
+    <h2>开源地址</h2>
+    <p class="sec-lede">源码、更新记录与问题反馈均在 GitHub 仓库。</p>
+  </div>
+
+  <nav class="jump-list" aria-label="开源地址">
+    <a class="jump-card" href="https://github.com/zhouxianglh/image-android" target="_blank" rel="noopener noreferrer">
+      <span class="jc-icon">GH</span>
+      <div class="jc-body">
+        <h3>zhouxianglh/image-android</h3>
+        <p>项目源码 · README · Issues · Releases</p>
+      </div>
+      <span class="jc-arrow">&nearr;</span>
+    </a>
+  </nav>
+</section>
+
+<!-- ===== 04 版本下载 ===== -->
+<section id="download">
+  <div class="sec-head">
+    <span class="sec-no">§ 04</span>
+    <h2>最新版本下载</h2>
+    <p class="sec-lede">当前最新版本为 <strong>1.0</strong>，发布于 <strong>2026-12-15</strong>。以下链接直接指向 GitHub Releases 的 apk 资源。</p>
+  </div>
+
+  <nav class="jump-list" aria-label="下载">
+    <a class="jump-card" href="https://github.com/zhouxianglh/image-android/releases/download/1.0/image-android-release-v1.0.apk" target="_blank" rel="noopener noreferrer">
+      <span class="jc-icon">APK</span>
+      <div class="jc-body">
+        <h3>image-android-release-v1.0.apk</h3>
+        <p>版本 1.0 · 约 3.6 MB · Android 13+ · release 签名，可直接安装</p>
+      </div>
+      <span class="jc-arrow">&darr;</span>
+    </a>
+    <a class="jump-card" href="https://github.com/zhouxianglh/image-android/releases/tag/1.0" target="_blank" rel="noopener noreferrer">
+      <span class="jc-icon">TAG</span>
+      <div class="jc-body">
+        <h3>查看 1.0 发布页</h3>
+        <p>更新说明 · 历史版本 · 其他资源文件</p>
+      </div>
+      <span class="jc-arrow">&nearr;</span>
+    </a>
+  </nav>
+
+  <div class="alert warn">
+    <div class="a-title">◆ 提示</div>
+    <p>若仓库后续发布新版本，请以 GitHub Releases 页面显示的版本号为准。安装包仅从项目官方仓库下载。</p>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/main.js?v=4663ada7"></script>
+<script src="assets/js/site-footer.js?v=158ff354"></script>
+</body>
+</html>

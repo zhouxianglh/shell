@@ -1,6 +1,6 @@
 # shell
 
-个人静态站点：首页为极简跳转页，功能页（文库、双截棍、陆地冲浪板、俄罗斯方块、银屑病科普）各自独立，找不到的地址落到一张带随机诗句的 404。
+个人静态站点：首页为极简跳转页，功能页（文库、开源工具、双截棍、陆地冲浪板、俄罗斯方块、银屑病科普）各自独立，找不到的地址落到一张带随机诗句的 404。
 
 技术形态：HTML + CSS + 原生 JS，纯静态。开发态源码在 `src/`，构建时仅做压缩（minify）输出到 `assets/`，产物入库、随仓库部署。
 
@@ -26,6 +26,9 @@ shell/
 ├── index.html              # 首页：站名 + 声明 + 功能卡（跳转）
 ├── 404.html                # 404：大号 404 + 随机诗句（Nginx error_page 接管）
 ├── library.html            # 目录页：文库三分部（歌词 / 文章 / 诗词）
+├── tools.html              # 目录页：开源工具列表（Android / Windows 各一款）
+├── tools-image-android.html # 详情页：桃花源 PeachGallery（功能 / 开源地址 / 下载）
+├── tools-image-win.html    # 详情页：图片浏览器 ImageBrowser（功能 / 开源地址 / 下载）
 ├── lyrics-*.html           # 歌词页：Baby Blue / 答案在风中飘扬 / 你不要那样看着我的眼睛
 ├── prose-*.html            # 文章页：僵尸新娘·求婚词 / 下厨房 slogan / 小王子 / 与妻书
 ├── poetry-*.html           # 诗词页：诗经 15 首 / 苏轼 5 篇 / 辛弃疾 11 首
@@ -64,7 +67,7 @@ shell/
 
 ### 页面清单
 
-共 18 个页面，16 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
+共 21 个页面，19 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
@@ -81,6 +84,9 @@ shell/
 | 文库 · 诗词 | `poetry-shijing.html` | 《诗经》15 首 |
 | 文库 · 诗词 | `poetry-sushi.html` | 苏轼 4 首词 + 《后赤壁赋》 |
 | 文库 · 诗词 | `poetry-xinqiji.html` | 辛弃疾 11 首 |
+| 工具（目录） | `tools.html` | 开源工具列表：Android 相册 / Windows 图片浏览器 |
+| 工具 · 桃花源 | `tools-image-android.html` | PeachGallery：浏览 / 幻灯片 / 视频 / 找重，附 1.0 版 APK 下载 |
+| 工具 · 图片浏览器 | `tools-image-win.html` | ImageBrowser：预览 / 压缩转换 / 找相似 / 整理，附 v2.0 版下载 |
 | 双截棍棍花 | `guide.html` | 8 节教学 |
 | 陆地冲浪板 | `surfskate.html` | 7 节教学 |
 | 俄罗斯方块 | `tetris.html` | 10 × 20 棋盘小游戏 |
@@ -127,7 +133,7 @@ shell/
 - **不写 `<lastmod>`**：静态站无可信变更时间，宁可省略；
 - **`noindex` 页面**（`404.html`、`server-status.html`）不进 sitemap、不写 canonical；
 - **资源版本号**用内容哈希（md5 前 8 位），内容不变则版本不变；
-- **面包屑分三种**：首页 / 文库 / 游戏 / 404 不生成；文库正文「shell > 文库 > 页面」三级；独立功能页「shell > 页面」两级。
+- **面包屑分四种**：首页 / 文库 / 工具目录 / 游戏 / 404 不生成；文库正文「shell > 文库 > 页面」、工具详情「shell > 工具 > 页面」三级；独立功能页「shell > 页面」两级。新增三级页面需在 `tools/seo.py` 的 `PAGE_KINDS` 注册对应面包屑模式。
 
 ### 5. 代码规范
 

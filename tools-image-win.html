@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片浏览器 ImageBrowser · 功能说明与下载 | shell</title>
+<meta name="description" content="图片浏览器 ImageBrowser：Tauri 2 + Rust 的 Windows 桌面图片工具。整理浏览预览、压缩转换、相似图片查找、文件整理四项功能，附开源地址与 v2.0 版下载地址。">
+<link rel="stylesheet" href="assets/css/style.css?v=41d3ffd9">
+<!-- seo:start -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://www.zhouxianglh.bond/tools-image-win.html">
+<meta name="author" content="zhouxianglh">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-title" content="shell">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="shell">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="图片浏览器 ImageBrowser · 功能说明与下载 | shell">
+<meta property="og:description" content="图片浏览器 ImageBrowser：Tauri 2 + Rust 的 Windows 桌面图片工具。整理浏览预览、压缩转换、相似图片查找、文件整理四项功能，附开源地址与 v2.0 版下载地址。">
+<meta property="og:url" content="https://www.zhouxianglh.bond/tools-image-win.html">
+<meta property="og:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="shell 个人静态站点 · 终端风格站点封面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="图片浏览器 ImageBrowser · 功能说明与下载 | shell">
+<meta name="twitter:description" content="图片浏览器 ImageBrowser：Tauri 2 + Rust 的 Windows 桌面图片工具。整理浏览预览、压缩转换、相似图片查找、文件整理四项功能，附开源地址与 v2.0 版下载地址。">
+<meta name="twitter:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"图片浏览器 ImageBrowser · 功能说明与下载 | shell","name":"图片浏览器 ImageBrowser · 功能说明与下载 | shell","url":"https://www.zhouxianglh.bond/tools-image-win.html","description":"图片浏览器 ImageBrowser：Tauri 2 + Rust 的 Windows 桌面图片工具。整理浏览预览、压缩转换、相似图片查找、文件整理四项功能，附开源地址与 v2.0 版下载地址。","image":["https://www.zhouxianglh.bond/assets/og-cover.png"],"inLanguage":"zh-CN","author":{"@type":"Person","name":"zhouxianglh","url":"https://www.zhouxianglh.bond/"},"publisher":{"@type":"Person","name":"zhouxianglh","url":"https://www.zhouxianglh.bond/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.zhouxianglh.bond/tools-image-win.html"},"isPartOf":{"@type":"WebSite","name":"shell","url":"https://www.zhouxianglh.bond/"},"articleSection":"开源工具"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"shell","item":"https://www.zhouxianglh.bond/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://www.zhouxianglh.bond/tools.html"},{"@type":"ListItem","position":3,"name":"图片浏览器 ImageBrowser · 功能说明与下载","item":"https://www.zhouxianglh.bond/tools-image-win.html"}]}]}</script>
+<!-- seo:end -->
+</head>
+<body>
+
+<!-- ===== 头部 ===== -->
+<header class="hero">
+  <div class="crumb">
+    <a class="back" href="index.html">&larr; shell</a>
+    <span class="slash">/</span>
+    <a href="tools.html">tools</a>
+    <span class="slash">/</span>
+    <span class="repo">image-Win</span>
+    <span class="slash">/</span>
+    <span>README.md</span>
+    <span class="tag">public · open source</span>
+  </div>
+  <h1><span class="hash">#</span>图片浏览器 · ImageBrowser</h1>
+  <p class="hero-desc">面向 <strong>Windows 10/11 x64</strong> 的桌面图片工具，使用 <strong>Tauri 2 + Rust</strong> 构建，前端为原生 HTML/CSS/JS，界面为 Photoshop 风格深色主题。<br>本页功能说明整理自项目 README，开源地址与下载链接指向官方仓库。</p>
+  <div class="stats">
+    <span><span class="dot"></span>平台：<b>Windows 10/11 x64</b></span>
+    <span>技术：<b>Tauri 2 · Rust · WebView2</b></span>
+    <span>最新版本：<b>v2.0</b></span>
+    <span>许可：<b>Apache 2.0</b></span>
+  </div>
+</header>
+
+<!-- ===== 导航 ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#features">01 功能说明</a>
+    <a href="#build">02 构建与自检</a>
+    <a href="#source">03 开源地址</a>
+    <a href="#download">04 版本下载</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== 01 功能说明 ===== -->
+<section id="features">
+  <div class="sec-head">
+    <span class="sec-no">§ 01</span>
+    <h2>功能说明</h2>
+    <p class="sec-lede">按 README 整理为浏览、预览、压缩转换、相似查找、文件整理与文件关联六组。</p>
+  </div>
+
+  <h3><span class="mono">browse</span>浏览</h3>
+  <ul class="plain">
+    <li>左侧图片列表 + 右侧大图预览；三种视图：大图标（滑条调 64–288px）、小图标、详细（含路径，点表头排序）。</li>
+    <li>右键菜单：排序（名称 / 修改时间 / 创建时间 / 大小，升降序）、分组（类型 / 日期 / 大小）、视图切换。</li>
+    <li>Ctrl / Shift 多选、Ctrl+A 全选、方向键导航；双击任意项在资源管理器中定位文件。</li>
+    <li>Delete 或删除按钮移入<strong>回收站</strong>；可选递归包含子文件夹。</li>
+  </ul>
+
+  <h3><span class="mono">preview</span>预览</h3>
+  <ul class="plain">
+    <li>滚轮缩放 25%–800%，左键拖拽平移。</li>
+    <li><strong>黑 / 白背景切换</strong>，便于查看透明 PNG 上的深色内容。</li>
+    <li>信息栏显示文件名、分辨率、大小与完整路径。</li>
+  </ul>
+
+  <h3><span class="mono">convert</span>压缩与转换</h3>
+  <ul class="plain">
+    <li>处理范围默认<strong>仅选中图片</strong>，无选中时回退全部。</li>
+    <li>输出格式：保持原格式 / JPG / PNG / <strong>WebP（无损）</strong> / BMP；可调 JPG 质量与最长边缩放。</li>
+    <li>参数变化实时估算输出总大小与节省比例（防抖 + 旧任务自动作废），不阻塞界面。</li>
+  </ul>
+
+  <h3><span class="mono">similar</span>相似图片查找</h3>
+  <ul class="plain">
+    <li>感知哈希 pHash（32×32 DCT）+ 并查集聚组，阈值可调。</li>
+    <li>每组显示缩略图、文件大小、分辨率与完整路径；默认勾选<strong>分辨率最高</strong>的一张保留。</li>
+    <li>可删除本组 / 全部未保留项（进回收站），也可「忽略此组」。</li>
+  </ul>
+
+  <h3><span class="mono">organize</span>文件整理</h3>
+  <ul class="plain">
+    <li>按 <strong>SHA-256 字节哈希</strong>去重，并统一重命名 <code>YYYYMMDDHH-四位流水号.后缀</code>。</li>
+    <li>时间取创建 / 最后修改中较早者（本地时区）；<code>.webp</code> / <code>.jfif</code> 仅改后缀为 <code>.jpg</code>，不转码。</li>
+    <li>排除隐藏文件、符号链接、<code>.lnk</code> / <code>.url</code>；目标名冲突时自动顺延流水号，绝不覆盖。</li>
+    <li>每项带「跳过」复选框。</li>
+  </ul>
+
+  <h3><span class="mono">system</span>文件关联与进程</h3>
+  <ul class="plain">
+    <li>「设置系统默认」注册为图片查看器候选（HKCU，<strong>无需管理员</strong>），支持双击图片直接打开并定位预览。</li>
+    <li><strong>无后台驻留</strong>：关闭窗口即整进程退出。</li>
+  </ul>
+</section>
+
+<!-- ===== 02 构建与自检 ===== -->
+<section id="build">
+  <div class="sec-head">
+    <span class="sec-no">§ 02</span>
+    <h2>构建与自检</h2>
+    <p class="sec-lede">自行从源码构建时的前置条件与命令，以及内置的自检开关。</p>
+  </div>
+
+  <ul class="plain">
+    <li>前置：Rust（stable MSVC）、Node.js（仅用于 Tauri CLI）、VS C++ 生成工具、WebView2 运行时（Win10/11 一般自带）。</li>
+    <li>构建：<code>npm install</code> 后执行 <code>npm run tauri build -- --no-bundle</code>，产物为 <code>src-tauri/target/release/ImageBrowser.exe</code>；调试用 <code>npm run tauri dev</code>。</li>
+    <li>自检：<code>ImageBrowser.exe --selftest</code>，日志写入 <code>%TMP%\ImageBrowserTauri_selftest.log</code>，退出码 0 表示全部通过。</li>
+    <li>自检覆盖：JPG/PNG/WebP 编解码、缩略图、pHash 距离、相似分组与最高分辨率保留、文件整理（去重 / 改后缀 / 跳过 / 重名顺延）。</li>
+  </ul>
+</section>
+
+<!-- ===== 03 开源地址 ===== -->
+<section id="source">
+  <div class="sec-head">
+    <span class="sec-no">§ 03</span>
+    <h2>开源地址</h2>
+    <p class="sec-lede">源码、更新记录与问题反馈均在 GitHub 仓库。</p>
+  </div>
+
+  <nav class="jump-list" aria-label="开源地址">
+    <a class="jump-card" href="https://github.com/zhouxianglh/image-Win" target="_blank" rel="noopener noreferrer">
+      <span class="jc-icon">GH</span>
+      <div class="jc-body">
+        <h3>zhouxianglh/image-Win</h3>
+        <p>项目源码 · README · Issues · Releases</p>
+      </div>
+      <span class="jc-arrow">&nearr;</span>
+    </a>
+  </nav>
+</section>
+
+<!-- ===== 04 版本下载 ===== -->
+<section id="download">
+  <div class="sec-head">
+    <span class="sec-no">§ 04</span>
+    <h2>最新版本下载</h2>
+    <p class="sec-lede">当前最新版本为 <strong>v2.0</strong>，发布于 <strong>2026-12-14</strong>。以下链接直接指向 GitHub Releases 的 zip 资源。</p>
+  </div>
+
+  <nav class="jump-list" aria-label="下载">
+    <a class="jump-card" href="https://github.com/zhouxianglh/image-Win/releases/download/v2.0/ImageBrowser-tauri-win-x64.zip" target="_blank" rel="noopener noreferrer">
+      <span class="jc-icon">ZIP</span>
+      <div class="jc-body">
+        <h3>ImageBrowser-tauri-win-x64.zip</h3>
+        <p>版本 v2.0 · 约 4.1 MB · Windows x64 · 解压即可运行</p>
+      </div>
+      <span class="jc-arrow">&darr;</span>
+    </a>
+    <a class="jump-card" href="https://github.com/zhouxianglh/image-Win/releases/tag/v2.0" target="_blank" rel="noopener noreferrer">
+      <span class="jc-icon">TAG</span>
+      <div class="jc-body">
+        <h3>查看 v2.0 发布页</h3>
+        <p>更新说明 · 历史版本 · 其他资源文件</p>
+      </div>
+      <span class="jc-arrow">&nearr;</span>
+    </a>
+  </nav>
+
+  <div class="alert warn">
+    <div class="a-title">◆ 提示</div>
+    <p>若仓库后续发布新版本，请以 GitHub Releases 页面显示的版本号为准。压缩包仅从项目官方仓库下载。</p>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/main.js?v=4663ada7"></script>
+<script src="assets/js/site-footer.js?v=158ff354"></script>
+</body>
+</html>

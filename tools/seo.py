@@ -38,14 +38,18 @@ MARK_RE = re.compile(re.escape(BS) + r".*?" + re.escape(BE) + r"[ \t]*\n?", re.S
 HEAD_END = "</head>"
 
 # 页面 → (og:type, schema.org 主类型, 面包屑模式, articleSection)
-# 面包屑模式：None = 不生成；"direct" = shell > 页（两级）；"library" = shell > 文库 > 页（三级）
+# 面包屑模式：None = 不生成；"direct" = shell > 页（两级）；
+# "library" = shell > 文库 > 页（三级）；"tools" = shell > 工具 > 页（三级）
 PAGE_KINDS = {
     "index.html": ("website", "WebSite", None, None),
     "library.html": ("website", "CollectionPage", None, None),
+    "tools.html": ("website", "CollectionPage", None, None),
     "tetris.html": ("website", "WebApplication", None, None),
     "guide.html": ("article", "Article", "direct", "双截棍"),
     "surfskate.html": ("article", "Article", "direct", "陆地冲浪板"),
     "psoriasis.html": ("article", "Article", "direct", "银屑病"),
+    "tools-image-android.html": ("article", "Article", "tools", "开源工具"),
+    "tools-image-win.html": ("article", "Article", "tools", "开源工具"),
     "404.html": ("website", "WebPage", None, None),
     "server-status.html": ("website", "WebPage", None, None),
 }
@@ -87,9 +91,11 @@ def meta_of(text):
     )
 
 
-def library_parts():
-    """从 library.html 的目录条目推导 CollectionPage.hasPart，避免再维护一份清单。"""
-    path = os.path.join(ROOT, "library.html")
+def collection_parts(page):
+    """从目录页（library / tools）的条目推导 CollectionPage.hasPart，避免再维护一份清单。"""
+    if page not in ("library.html", "tools.html"):
+        return []
+    path = os.path.join(ROOT, page)
     if not os.path.exists(path):
         return []
     text = read(path)
@@ -189,6 +195,10 @@ def jsonld(cfg, page, title, desc, canonical, parts, img):
         if crumb_mode == "library":
             items.append(
                 {"@type": "ListItem", "position": 2, "name": "文库", "item": site + "/library.html"}
+            )
+        elif crumb_mode == "tools":
+            items.append(
+                {"@type": "ListItem", "position": 2, "name": "工具", "item": site + "/tools.html"}
             )
         items.append(
             {"@type": "ListItem", "position": len(items) + 1, "name": label, "item": canonical}
@@ -325,7 +335,6 @@ def main(argv):
     dry_run = "--dry-run" in argv
     cfg = load_cfg()
     pages = page_files()
-    parts = library_parts()
     hashes = asset_hashes(cfg)
     changed = []
 
@@ -339,6 +348,7 @@ def main(argv):
         text = MARK_RE.sub("", orig)
         anchor = text.find(HEAD_END)
         title, desc = meta_of(text)
+        parts = collection_parts(page)
         block = build_block(cfg, page, title, desc, parts)
         text = text[:anchor] + block + text[anchor:]
 
