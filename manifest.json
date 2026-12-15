@@ -1,7 +1,7 @@
 {
   "name": "shell · 个人静态站点",
   "short_name": "shell",
-  "description": "shell 个人静态站点：歌词、散文、诗词的阅读文库，双截棍与陆地冲浪板教程，以及俄罗斯方块小游戏。",
+  "description": "shell 个人静态站点：歌词、散文、诗词的阅读文库，双截棍与陆地冲浪板教程，开源图片工具与俄罗斯方块小游戏。",
   "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",
@@ -10,16 +10,25 @@
   "theme_color": "#0d1117",
   "icons": [
     {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "/favicon-16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
     },
     {
       "src": "/apple-touch-icon.png",
       "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }

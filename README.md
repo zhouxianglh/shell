@@ -39,9 +39,12 @@ shell/
 ├── site.json               # 站点常量：域名、站名、OG 封面、sitemap 优先级、noindex
 ├── robots.txt / sitemap.xml # 由 tools/seo.py 生成，勿手改
 ├── manifest.json           # PWA 清单（站名 / 图标 / 主题色 / 启动方式）
-├── favicon.svg             # 站点图标
+├── favicon.ico             # 传统浏览器图标（sizes=any）
+├── favicon.svg             # SVG 图标（深底 + 白色品牌 mark，任意主题下清晰）
+├── favicon-16.png          # 16×16 图标
+├── favicon-32.png          # 32×32 图标
 ├── apple-touch-icon.png    # iOS 主屏图标 180×180
-├── icon-512.png            # PWA / 通用大图标 512×512
+├── icon-512.png            # PWA / 通用大图标 512×512（品牌头像）
 ├── src/                    # 开发态源码（可读，人工编辑）
 │   ├── css/style.css       # 全站唯一样式表
 │   └── js/*.js             # 各页面脚本
@@ -50,7 +53,8 @@ shell/
 │   ├── js/*.js             # 由 src/js 压缩生成
 │   ├── audio/*.m4a|mp3     # 歌词页音频（必须随部署下发）
 │   ├── docs/               # 页面附件：指南 PDF / 诊疗记录 MD
-│   └── og-cover.png        # 社交分享封面 1200×630
+│   ├── icons/              # 品牌图标原始素材（mark 深/浅两版、avatar、favicon 各尺寸）
+│   └── og-cover.png        # 社交分享封面 1200×630（品牌头像 + 站名）
 ├── tools/
 │   ├── build.mjs           # 构建：src → assets（压缩）
 │   ├── seo.py              # 元信息同步：SEO 块 / robots / sitemap / 资源版本号

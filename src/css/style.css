@@ -543,6 +543,14 @@ nav,
   z-index:-1;
   pointer-events:none;
 }
+.shell-logo{
+  align-self:center;
+  height:.86em;
+  width:.86em;
+  margin-right:.18em;
+  flex:0 0 auto;
+  border-radius:.16em;
+}
 .shell-prompt{
   font-size:.4em;
   font-weight:400;
