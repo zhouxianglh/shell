@@ -84,12 +84,12 @@ a:hover{text-decoration:underline;}
 }
 .crumb .slash{color:var(--text-ghost);}
 .crumb .repo{color:var(--blue);}
-/* 二级/三级页头部的流光图标，只放在面包屑开头，不动标题原有样式 */
+/* 二级/三级页头部标题前的流光图标，尺寸跟随 h1，不动标题原有样式 */
 .hero-logo{
-  display:inline-block;
-  width:20px;
-  height:20px;
-  margin-right:2px;
+  align-self:center;
+  width:.86em;
+  height:.86em;
+  margin-right:.06em;
 }
 .crumb .tag{
   margin-left:8px;
@@ -559,8 +559,8 @@ nav,
     var(--blue) 26%,
     var(--purple) 50%,
     var(--text-strong) 74%,
-    var(--blue) 100%);
-  background-size:260% 100%;
+    var(--text-strong) 100%);
+  background-size:10em 100%;
   -webkit-mask:url("../icons/mark-white.svg") center / contain no-repeat;
   mask:url("../icons/mark-white.svg") center / contain no-repeat;
   animation:shell-sheen 9s linear infinite;
@@ -585,17 +585,18 @@ nav,
     var(--blue) 26%,
     var(--purple) 50%,
     var(--text-strong) 74%,
-    var(--blue) 100%);
-  background-size:260% 100%;
+    var(--text-strong) 100%);
+  background-size:10em 100%;
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
   color:transparent;
   animation:shell-sheen 9s linear infinite;
 }
+/* 用 em 绝对位移，图标与文字的渐变相位始终一致，不会两套动画错位 */
 @keyframes shell-sheen{
-  0%{background-position:0% 50%;}
-  100%{background-position:260% 50%;}
+  0%{background-position:0em 50%;}
+  100%{background-position:-10em 50%;}
 }
 .shell-caret{
   display:inline-block;
@@ -859,7 +860,7 @@ nav,
   .shell-word,
   .sheen-mark{
     animation:none;
-    background-position:0% 50%;
+    background-position:0em 50%;
   }
   .shell-caret{
     animation:none;

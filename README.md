@@ -116,7 +116,7 @@ shell/
 
 ### 2. 组件规范
 
-- **流光品牌图标**：`.sheen-mark` 是唯一可带流光动画的图标类（渐变 + `mark-white.svg` mask + `shell-sheen` 9s 动画）。首页写法 `<span class="shell-logo sheen-mark">`；每个二级/三级页在头部面包屑开头写 `<span class="hero-logo sheen-mark" aria-hidden="true"></span>`，标题、简介、统计等原有样式一律不动。每页只挂一个 `.sheen-mark`，避免两套独立动画错位冲突；`prefers-reduced-motion` 下自动关闭动画；
+- **流光品牌图标**：`.sheen-mark` 是唯一可带流光动画的图标类（渐变 + `mark-white.svg` mask + `shell-sheen` 9s 动画）。首页写法 `<span class="shell-logo sheen-mark">`；每个二级/三级页在头部 `<h1>` 最前面、`#` 之前写 `<span class="hero-logo sheen-mark" aria-hidden="true"></span>`，标题、简介、统计等原有样式一律不动。渐变用 `10em` 绝对尺寸并以 `em` 位移驱动，图标与站名文字相位一致，不会两套动画错位；每页只挂一个 `.sheen-mark`；`prefers-reduced-motion` 下自动关闭动画；
 - **站尾与声明**：由 `assets/js/site-footer.js` 注入，声明文案只在 `SITE_DECL` 维护一处；页面写法见文件内注释（首页 / 带 `data-safety` 内容页 / 普通内容页三选一）；
 - **隐藏入口（服务器状态页）**：在站尾连续点击「个人服务器 · 开发中，内容可能随时变更」5 次跳转到 `server-status.html`，实现于 `site-footer.js` 的 `bindServerGate()`，不改变视觉、无明示提示；
 - **章节导航高亮**：`main.js`，页面存在 `.nav-inner` 时自动生效；
@@ -127,7 +127,7 @@ shell/
 
 1. 复制 `guide.html` 为骨架，改 `<title>`（格式：`页面名 | shell`，首页除外）与 `<meta name="description">`；
 2. 优先复用现有组件类，不写内联 `<style>`；交互逻辑收敛到 `src/js/` 独立脚本，样式接在 `style.css` 对应分节；
-3. 页面必须有且只有一个 `<h1>`（视觉不需要时用 `.sr-only`）；面包屑开头先放流光图标 `<span class="hero-logo sheen-mark" aria-hidden="true"></span>`，再写首项 `&larr; shell`；
+3. 页面必须有且只有一个 `<h1>`（视觉不需要时用 `.sr-only`）；`<h1>` 开头先放流光图标 `<span class="hero-logo sheen-mark" aria-hidden="true"></span>`，再写 `#` 与标题；面包屑首项仍指向首页 `&larr; shell`；
 4. 在 `index.html` 的 `.jump-list` 加一张功能卡；文库页还要在 `library.html` 按字典序插入条目；
 5. 跑构建与自检（见第 6 节），同步更新 README 的目录结构与页面清单。
 
