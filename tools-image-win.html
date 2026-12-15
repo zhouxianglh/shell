@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>图片浏览器 ImageBrowser · 功能说明与下载 | shell</title>
-<meta name="description" content="图片浏览器 ImageBrowser：Tauri 2 + Rust 的 Windows 桌面图片工具。整理浏览预览、压缩转换、相似图片查找、文件整理四项功能，附开源地址与 v2.0 版下载地址。">
+<meta name="description" content="图片浏览器 ImageBrowser：Windows 桌面图片工具，完全离线、无需联网。本页介绍功能、开源地址与最新版本下载。">
 <link rel="stylesheet" href="assets/css/style.css?v=41d3ffd9">
 <!-- seo:start -->
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="shell">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="图片浏览器 ImageBrowser · 功能说明与下载 | shell">
-<meta property="og:description" content="图片浏览器 ImageBrowser：Tauri 2 + Rust 的 Windows 桌面图片工具。整理浏览预览、压缩转换、相似图片查找、文件整理四项功能，附开源地址与 v2.0 版下载地址。">
+<meta property="og:description" content="图片浏览器 ImageBrowser：Windows 桌面图片工具，完全离线、无需联网。本页介绍功能、开源地址与最新版本下载。">
 <meta property="og:url" content="https://www.zhouxianglh.bond/tools-image-win.html">
 <meta property="og:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
 <meta property="og:image:type" content="image/png">
@@ -31,9 +31,9 @@
 <meta property="og:image:alt" content="shell 个人静态站点 · 终端风格站点封面">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="图片浏览器 ImageBrowser · 功能说明与下载 | shell">
-<meta name="twitter:description" content="图片浏览器 ImageBrowser：Tauri 2 + Rust 的 Windows 桌面图片工具。整理浏览预览、压缩转换、相似图片查找、文件整理四项功能，附开源地址与 v2.0 版下载地址。">
+<meta name="twitter:description" content="图片浏览器 ImageBrowser：Windows 桌面图片工具，完全离线、无需联网。本页介绍功能、开源地址与最新版本下载。">
 <meta name="twitter:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"图片浏览器 ImageBrowser · 功能说明与下载 | shell","name":"图片浏览器 ImageBrowser · 功能说明与下载 | shell","url":"https://www.zhouxianglh.bond/tools-image-win.html","description":"图片浏览器 ImageBrowser：Tauri 2 + Rust 的 Windows 桌面图片工具。整理浏览预览、压缩转换、相似图片查找、文件整理四项功能，附开源地址与 v2.0 版下载地址。","image":["https://www.zhouxianglh.bond/assets/og-cover.png"],"inLanguage":"zh-CN","author":{"@type":"Person","name":"zhouxianglh","url":"https://www.zhouxianglh.bond/"},"publisher":{"@type":"Person","name":"zhouxianglh","url":"https://www.zhouxianglh.bond/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.zhouxianglh.bond/tools-image-win.html"},"isPartOf":{"@type":"WebSite","name":"shell","url":"https://www.zhouxianglh.bond/"},"articleSection":"开源工具"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"shell","item":"https://www.zhouxianglh.bond/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://www.zhouxianglh.bond/tools.html"},{"@type":"ListItem","position":3,"name":"图片浏览器 ImageBrowser · 功能说明与下载","item":"https://www.zhouxianglh.bond/tools-image-win.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"图片浏览器 ImageBrowser · 功能说明与下载 | shell","name":"图片浏览器 ImageBrowser · 功能说明与下载 | shell","url":"https://www.zhouxianglh.bond/tools-image-win.html","description":"图片浏览器 ImageBrowser：Windows 桌面图片工具，完全离线、无需联网。本页介绍功能、开源地址与最新版本下载。","image":["https://www.zhouxianglh.bond/assets/og-cover.png"],"inLanguage":"zh-CN","author":{"@type":"Person","name":"zhouxianglh","url":"https://www.zhouxianglh.bond/"},"publisher":{"@type":"Person","name":"zhouxianglh","url":"https://www.zhouxianglh.bond/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.zhouxianglh.bond/tools-image-win.html"},"isPartOf":{"@type":"WebSite","name":"shell","url":"https://www.zhouxianglh.bond/"},"articleSection":"开源工具"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"shell","item":"https://www.zhouxianglh.bond/"},{"@type":"ListItem","position":2,"name":"工具","item":"https://www.zhouxianglh.bond/tools.html"},{"@type":"ListItem","position":3,"name":"图片浏览器 ImageBrowser · 功能说明与下载","item":"https://www.zhouxianglh.bond/tools-image-win.html"}]}]}</script>
 <!-- seo:end -->
 </head>
 <body>
@@ -51,12 +51,12 @@
     <span class="tag">public · open source</span>
   </div>
   <h1><span class="hash">#</span>图片浏览器 · ImageBrowser</h1>
-  <p class="hero-desc">面向 <strong>Windows 10/11 x64</strong> 的桌面图片工具，使用 <strong>Tauri 2 + Rust</strong> 构建，前端为原生 HTML/CSS/JS，界面为 Photoshop 风格深色主题。<br>本页功能说明整理自项目 README，开源地址与下载链接指向官方仓库。</p>
+  <p class="hero-desc">面向 <strong>Windows 10/11 x64</strong> 的桌面图片工具，所有图片都在你的电脑本地处理。<br>本页只介绍<strong>功能、开源地址与最新版本下载</strong>三块内容。</p>
   <div class="stats">
     <span><span class="dot"></span>平台：<b>Windows 10/11 x64</b></span>
-    <span>技术：<b>Tauri 2 · Rust · WebView2</b></span>
     <span>最新版本：<b>v2.0</b></span>
-    <span>许可：<b>Apache 2.0</b></span>
+    <span>联网：<b>不需要</b></span>
+    <span>数据：<b>仅本机</b></span>
   </div>
 </header>
 
@@ -64,9 +64,8 @@
 <nav>
   <div class="nav-inner">
     <a href="#features">01 功能说明</a>
-    <a href="#build">02 构建与自检</a>
-    <a href="#source">03 开源地址</a>
-    <a href="#download">04 版本下载</a>
+    <a href="#source">02 开源地址</a>
+    <a href="#download">03 版本下载</a>
   </div>
 </nav>
 
@@ -122,28 +121,18 @@
     <li>「设置系统默认」注册为图片查看器候选（HKCU，<strong>无需管理员</strong>），支持双击图片直接打开并定位预览。</li>
     <li><strong>无后台驻留</strong>：关闭窗口即整进程退出。</li>
   </ul>
-</section>
 
-<!-- ===== 02 构建与自检 ===== -->
-<section id="build">
-  <div class="sec-head">
-    <span class="sec-no">§ 02</span>
-    <h2>构建与自检</h2>
-    <p class="sec-lede">自行从源码构建时的前置条件与命令，以及内置的自检开关。</p>
+  <div class="alert ok">
+    <div class="a-title">◆ 隐私与联网</div>
+    <p><strong>无需联网，完全没有隐私泄露与数据收集风险。</strong>所有图片处理都在你的电脑本地完成，软件不连接网络、不需要账号，也不会上传或收集任何数据。</p>
   </div>
-
-  <ul class="plain">
-    <li>前置：Rust（stable MSVC）、Node.js（仅用于 Tauri CLI）、VS C++ 生成工具、WebView2 运行时（Win10/11 一般自带）。</li>
-    <li>构建：<code>npm install</code> 后执行 <code>npm run tauri build -- --no-bundle</code>，产物为 <code>src-tauri/target/release/ImageBrowser.exe</code>；调试用 <code>npm run tauri dev</code>。</li>
-    <li>自检：<code>ImageBrowser.exe --selftest</code>，日志写入 <code>%TMP%\ImageBrowserTauri_selftest.log</code>，退出码 0 表示全部通过。</li>
-    <li>自检覆盖：JPG/PNG/WebP 编解码、缩略图、pHash 距离、相似分组与最高分辨率保留、文件整理（去重 / 改后缀 / 跳过 / 重名顺延）。</li>
-  </ul>
 </section>
 
-<!-- ===== 03 开源地址 ===== -->
+
+<!-- ===== 02 开源地址 ===== -->
 <section id="source">
   <div class="sec-head">
-    <span class="sec-no">§ 03</span>
+    <span class="sec-no">§ 02</span>
     <h2>开源地址</h2>
     <p class="sec-lede">源码、更新记录与问题反馈均在 GitHub 仓库。</p>
   </div>
@@ -160,10 +149,10 @@
   </nav>
 </section>
 
-<!-- ===== 04 版本下载 ===== -->
+<!-- ===== 03 版本下载 ===== -->
 <section id="download">
   <div class="sec-head">
-    <span class="sec-no">§ 04</span>
+    <span class="sec-no">§ 03</span>
     <h2>最新版本下载</h2>
     <p class="sec-lede">当前最新版本为 <strong>v2.0</strong>，发布于 <strong>2026-12-14</strong>。以下链接直接指向 GitHub Releases 的 zip 资源。</p>
   </div>
