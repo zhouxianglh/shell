@@ -54,6 +54,8 @@ shell/
 │   ├── audio/*.m4a|mp3     # 歌词页音频（必须随部署下发）
 │   ├── docs/               # 页面附件：指南 PDF / 诊疗记录 MD
 │   ├── icons/              # 品牌图标原始素材（mark 深/浅两版、avatar、favicon 各尺寸）
+│   │                       # 首页 logo 用 mark-white.svg 作 CSS mask：透明无黑框，
+│   │                       # 并与站名共用渐变流光；favicon 保留深底以便标签页可见
 │   └── og-cover.png        # 社交分享封面 1200×630（品牌头像 + 站名）
 ├── tools/
 │   ├── build.mjs           # 构建：src → assets（压缩）
