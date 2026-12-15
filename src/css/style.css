@@ -18,6 +18,7 @@
    15 404 页（404.html）
    16 歌词页 · 内联音乐播放器（music-player.js）
    17 服务器状态仪表盘（server-status.html）
+   18 头部流光图标（二级 / 三级页面 .hero）
 
    约定：颜色 / 字体 / 间距一律取自 01 节变量，
    新增板块请沿用变量，不要硬编码色值。
@@ -51,6 +52,10 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
   /* 文库页专用：整页统一切到微软雅黑 */
   --read:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans SC",sans-serif;
+  /* 18 节 · 头部流光图标（色相与 --blue / --text-invert 同源） */
+  --mark-size:96px;
+  --mark-glow:rgba(88,166,255,.55);
+  --mark-sheen:rgba(255,255,255,.62);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -1660,5 +1665,96 @@ body.read .crumb{letter-spacing:.06em;}
   .dash-cards{grid-template-columns:1fr;}
   .dr-grid{grid-template-columns:1fr;}
   .dash-main{padding:0 16px 40px;}
+}
+
+/* ============================================================
+   18 · 头部流光图标（二级 / 三级页面 .hero 右上角）
+   ------------------------------------------------------------
+   图标源：assets/icons/mark-white.svg（站点图标浅色版，深色主题用）。
+   结构：.hero-mark 定位容器 → ::before 流光环（锥形渐变旋转）
+        → ::after 底盘 → .hero-mark-img 图标 → .hero-mark-sheen 扫光。
+   约定：只新增类，不改原有规则；.hero 仅补 position:relative
+        作为定位上下文，不产生任何视觉变化。
+   ============================================================ */
+.hero{position:relative;}
+
+.hero-mark{
+  position:absolute;
+  top:36px;
+  right:24px;
+  width:var(--mark-size);
+  height:var(--mark-size);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  isolation:isolate;
+}
+/* 流光环：一条沿圆周流动的光带 */
+.hero-mark::before{
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg,var(--blue) 60deg,var(--purple) 150deg,var(--accent-orange) 220deg,transparent 300deg);
+  filter:drop-shadow(0 0 8px var(--mark-glow));
+  animation:mark-flow 4.8s linear infinite;
+  z-index:-2;
+}
+/* 底盘：把图标从页面背景里托出来 */
+.hero-mark::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:var(--bg-elev);
+  border:1px solid var(--border);
+  box-shadow:0 0 0 4px var(--bg),0 10px 34px -8px var(--mark-glow);
+  z-index:-1;
+}
+.hero-mark-img{
+  width:64%;
+  height:64%;
+  display:block;
+  filter:drop-shadow(0 0 12px var(--mark-glow));
+}
+/* 扫光：一道斜向高光周期性掠过图标 */
+.hero-mark-sheen{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  overflow:hidden;
+  pointer-events:none;
+}
+.hero-mark-sheen::before{
+  content:"";
+  position:absolute;
+  top:-40%;
+  left:0;
+  width:44%;
+  height:180%;
+  background:linear-gradient(90deg,transparent,var(--mark-sheen),transparent);
+  transform:translateX(-150%) rotate(20deg);
+  animation:mark-sheen 3.6s ease-in-out infinite;
+}
+
+@keyframes mark-flow{to{transform:rotate(360deg);}}
+@keyframes mark-sheen{
+  0%,58%{transform:translateX(-150%) rotate(20deg);}
+  100%{transform:translateX(280%) rotate(20deg);}
+}
+
+@media (max-width:860px){
+  /* 窄屏：缩小并上移到面包屑上方，避免压住标题 */
+  .hero-mark{
+    top:8px;
+    right:12px;
+    width:52px;
+    height:52px;
+  }
+  .hero-mark::before{inset:-3px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-mark::before,
+  .hero-mark-sheen::before{animation:none;}
 }
 

@@ -39,7 +39,9 @@ shell/
 ├── site.json               # 站点常量：域名、站名、OG 封面、sitemap 优先级、noindex
 ├── robots.txt / sitemap.xml # 由 tools/seo.py 生成，勿手改
 ├── manifest.json           # PWA 清单（站名 / 图标 / 主题色 / 启动方式）
-├── favicon.svg             # 站点图标
+├── favicon.svg             # 站点图标（b-peach 深色剪影，浅色标签栏用）
+├── favicon.ico             # 站点图标（多尺寸 ICO 兜底）
+├── favicon-16.png / favicon-32.png   # 站点图标 PNG 兜底
 ├── apple-touch-icon.png    # iOS 主屏图标 180×180
 ├── icon-512.png            # PWA / 通用大图标 512×512
 ├── src/                    # 开发态源码（可读，人工编辑）
@@ -50,6 +52,7 @@ shell/
 │   ├── js/*.js             # 由 src/js 压缩生成
 │   ├── audio/*.m4a|mp3     # 歌词页音频（必须随部署下发）
 │   ├── docs/               # 页面附件：指南 PDF / 诊疗记录 MD
+│   ├── icons/              # 站点图标源（b-peach）：mark-white.svg（深色主题用）/ mark-*-1024.png / avatar-1024.png
 │   └── og-cover.png        # 社交分享封面 1200×630
 ├── tools/
 │   ├── build.mjs           # 构建：src → assets（压缩）
@@ -106,7 +109,8 @@ shell/
 - `.sr-only` 是唯一「视觉隐藏」类（保留屏幕阅读器可达）；
 - 断点统一 `860px`；动效须在 `@media (prefers-reduced-motion:reduce)` 中关闭（含 `scroll-behavior:smooth`）；
 - `:root` 声明 `color-scheme:dark`；
-- 文库正文页 `<body class="read">` 走阅读排版（微软雅黑、行距 2.0）；中英对照用 `.bi-pair`（`.bi-en` 上、`.bi-zh` 下）；诗词一篇一个 `.poem`。
+- 文库正文页 `<body class="read">` 走阅读排版（微软雅黑、行距 2.0）；中英对照用 `.bi-pair`（`.bi-en` 上、`.bi-zh` 下）；诗词一篇一个 `.poem`；
+- 头部流光图标（18 节）只用新增类：`.hero-mark` / `.hero-mark-img` / `.hero-mark-sheen`；尺寸取 `--mark-size`，光效用 `--mark-glow` / `--mark-sheen`（均在 `:root` 声明，色相与 `--blue` / `--text-invert` 同源）；`.hero` 仅补 `position:relative` 作定位上下文，不得改动其它原有规则；流光与扫光动效须在 `prefers-reduced-motion:reduce` 下关闭，窄屏（`860px`）下缩小并上移到面包屑上方。
 
 ### 2. 组件规范
 
@@ -114,13 +118,25 @@ shell/
 - **隐藏入口（服务器状态页）**：在站尾连续点击「个人服务器 · 开发中，内容可能随时变更」5 次跳转到 `server-status.html`，实现于 `site-footer.js` 的 `bindServerGate()`，不改变视觉、无明示提示；
 - **章节导航高亮**：`main.js`，页面存在 `.nav-inner` 时自动生效；
 - **404 随机诗句**：`notfound.js`，数据在文件顶部 `VERSES`；HTML 里的那句是无脚本兜底，须与 `VERSES[0]` 一致；
-- **歌词页音乐播放器**：`music-player.js`，内联在歌词标题（h1）旁；音频路径按页面映射在 `SONGS` 常量里。默认不播放，点击后单曲循环（`audio.loop`）、`preload="none"`（点播放才拉取）、无进度条不可拖动，再点一次暂停。新增歌词页带音频时：音频放 `assets/audio/`（ASCII 文件名），在 `SONGS` 加一条映射。
+- **歌词页音乐播放器**：`music-player.js`，内联在歌词标题（h1）旁；音频路径按页面映射在 `SONGS` 常量里。默认不播放，点击后单曲循环（`audio.loop`）、`preload="none"`（点播放才拉取）、无进度条不可拖动，再点一次暂停。新增歌词页带音频时：音频放 `assets/audio/`（ASCII 文件名），在 `SONGS` 加一条映射；
+- **头部流光图标**：**二级 / 三级页面**（凡含 `<header class="hero">` 的页面：文库与工具目录页、各功能页、文库正文页、工具详情页）必须在 `<header class="hero">` 之后的第一行插入图标块，位置与写法固定：
+
+  ```html
+  <header class="hero">
+    <div class="hero-mark">
+      <img class="hero-mark-img" src="assets/icons/mark-white.svg" alt="shell 站点图标" width="48" height="48">
+      <span class="hero-mark-sheen" aria-hidden="true"></span>
+    </div>
+  ```
+
+  图标源固定为 `assets/icons/mark-white.svg`（深色主题用浅色剪影）；`.hero-mark-sheen` 是扫光层，`.hero-mark::before` 是流光环，均由 18 节样式驱动，不写内联样式。图标为绝对定位，不参与文档流，**不得因此改动头部原有结构与样式**。一级页面（`index.html`）与无头部页（`404.html`、`server-status.html`）不加；
+- **站点图标**：根目录 `favicon.svg`（深色剪影）/ `favicon.ico` / `favicon-16.png` / `favicon-32.png` / `apple-touch-icon.png` / `icon-512.png` 与 `assets/icons/` 下的图标源同出一套（b-peach），`<link rel="icon">` 与 `manifest.json` 由 `tools/seo.py` / 人工维护，换图时成套替换，勿混用两套图形。
 
 ### 3. 新增页面
 
 1. 复制 `guide.html` 为骨架，改 `<title>`（格式：`页面名 | shell`，首页除外）与 `<meta name="description">`；
 2. 优先复用现有组件类，不写内联 `<style>`；交互逻辑收敛到 `src/js/` 独立脚本，样式接在 `style.css` 对应分节；
-3. 页面必须有且只有一个 `<h1>`（视觉不需要时用 `.sr-only`）；面包屑首项指向首页 `&larr; shell`；
+3. 页面必须有且只有一个 `<h1>`（视觉不需要时用 `.sr-only`）；面包屑首项指向首页 `&larr; shell`；有 `<header class="hero">` 的页面按「二 · 2 组件规范」插入头部流光图标块；
 4. 在 `index.html` 的 `.jump-list` 加一张功能卡；文库页还要在 `library.html` 按字典序插入条目；
 5. 跑构建与自检（见第 6 节），同步更新 README 的目录结构与页面清单。
 
@@ -174,7 +190,7 @@ python tools/check.py
 
 覆盖：DOCTYPE / `lang` / viewport / title / description、SEO 块与 canonical、JSON-LD 可解析、容器标签闭合、站内链接与锚点、重复 id、资源版本号与文件哈希一致、sitemap / robots 一致性、可达性、`src/css/style.css` 无硬编码色值。
 
-人工补查：三档宽度无横向滚动；站尾与声明注入正常、首页与 404 不出现内容级提示；游戏页键盘与触屏均可操作；文库页链接真实存在且字典序、诗词页锚点全部命中；404 随机诗句不连续重复；歌词页音乐播放器点击可播放且单曲循环；服务器状态页页脚连点 5 次可跳转。
+人工补查：三档宽度无横向滚动；站尾与声明注入正常、首页与 404 不出现内容级提示；二级 / 三级页面头部流光图标显示正常、窄屏不压标题；游戏页键盘与触屏均可操作；文库页链接真实存在且字典序、诗词页锚点全部命中；404 随机诗句不连续重复；歌词页音乐播放器点击可播放且单曲循环；服务器状态页页脚连点 5 次可跳转。
 
 ---
 
