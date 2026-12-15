@@ -84,6 +84,13 @@ a:hover{text-decoration:underline;}
 }
 .crumb .slash{color:var(--text-ghost);}
 .crumb .repo{color:var(--blue);}
+/* 二级/三级页头部的流光图标，只放在面包屑开头，不动标题原有样式 */
+.hero-logo{
+  display:inline-block;
+  width:20px;
+  height:20px;
+  margin-right:2px;
+}
 .crumb .tag{
   margin-left:8px;
   border:1px solid var(--border);
@@ -543,11 +550,9 @@ nav,
   z-index:-1;
   pointer-events:none;
 }
-.shell-logo{
-  align-self:center;
-  height:.86em;
-  width:.86em;
-  margin-right:.18em;
+/* 流光品牌图标：首页 logo 与二级/三级页头部共用同一套渐变、mask 和节奏。
+   页面里只挂一个 .sheen-mark，避免出现两套独立动画相互错位。 */
+.sheen-mark{
   flex:0 0 auto;
   background:linear-gradient(100deg,
     var(--text-strong) 0%,
@@ -559,6 +564,12 @@ nav,
   -webkit-mask:url("../icons/mark-white.svg") center / contain no-repeat;
   mask:url("../icons/mark-white.svg") center / contain no-repeat;
   animation:shell-sheen 9s linear infinite;
+}
+.shell-logo{
+  align-self:center;
+  height:.86em;
+  width:.86em;
+  margin-right:.18em;
 }
 .shell-prompt{
   font-size:.4em;
@@ -845,7 +856,8 @@ nav,
 @media (prefers-reduced-motion:reduce){
   /* 平滑滚动也算动效，一并关掉 */
   html{scroll-behavior:auto;}
-  .shell-word{
+  .shell-word,
+  .sheen-mark{
     animation:none;
     background-position:0% 50%;
   }
