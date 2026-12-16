@@ -1,0 +1,1 @@
+(function(){"use strict";var r=document.querySelector(".shell-mark");if(r){var e=0,t=null;r.addEventListener("click",function(){e++,t&&clearTimeout(t),t=setTimeout(function(){e=0},2e3),e>=5&&(e=0,window.location.href="server-status.html")})}})();
