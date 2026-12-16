@@ -23,7 +23,7 @@
 
 ```
 shell/
-├── index.html              # 首页：站名 + 声明 + 功能卡（跳转）
+├── index.html              # 首页：站名 + 功能卡（跳转）
 ├── 404.html                # 404：大号 404 + 随机诗句（Nginx error_page 接管）
 ├── library.html            # 目录页：文库三分部（歌词 / 文章 / 诗词）
 ├── tools.html              # 目录页：开源工具列表（Android / Windows 各一款）
@@ -74,7 +74,7 @@ shell/
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
-| 首页 | `index.html` | 站名、站点声明、功能卡入口 |
+| 首页 | `index.html` | 站名、功能卡入口（不展示声明） |
 | 404 | `404.html` | 大号 `404` + 六句古诗词随机显示；`noindex` |
 | 文库（目录） | `library.html` | 歌词 3 篇 / 文章 4 篇 / 诗词 3 组，按篇名字典序 |
 | 文库 · 歌词 | `lyrics-baby-blue.html` | Badfinger《Baby Blue》中英对照，附音乐播放器 |
@@ -115,16 +115,17 @@ shell/
 
 ### 2. 组件规范
 
-- **站尾与声明**：由 `assets/js/site-footer.js` 注入，声明文案只在 `SITE_DECL` 维护一处；页面写法见文件内注释（首页 / 带 `data-safety` 内容页 / 普通内容页三选一）；
+- **站尾与声明**：由 `assets/js/site-footer.js` 注入，声明文案只在 `SITE_DECL` 维护一处；首页不展示声明，使用 `<div id="site-footer" data-no-decl></div>`，其他页面写法见文件内注释（正文声明位 / 带 `data-safety` 内容页 / 普通内容页）；
 - **隐藏入口（服务器状态页）**：在站尾连续点击「个人服务器 · 开发中，内容可能随时变更」5 次跳转到 `server-status.html`，实现于 `site-footer.js` 的 `bindServerGate()`，不改变视觉、无明示提示；
 - **章节导航高亮**：`main.js`，页面存在 `.nav-inner` 时自动生效；
 - **404 随机诗句**：`notfound.js`，数据在文件顶部 `VERSES`；HTML 里的那句是无脚本兜底，须与 `VERSES[0]` 一致；
 - **歌词页音乐播放器**：`music-player.js`，内联在正文小节标题（h2）旁；音频路径按页面映射在 `SONGS` 常量里。默认不播放，点击后单曲循环（`audio.loop`）、`preload="none"`（点播放才拉取）、无进度条不可拖动，再点一次暂停。新增歌词页带音频时：音频放 `assets/audio/`（ASCII 文件名），在 `SONGS` 加一条映射；
-- **首页 logo 流光图标**：图标固定在 `.shell-mark` 内、`$` 之前，写法固定为：
+- **首页 logo 流光图标**：图标固定在 `.shell-mark` 内、`shell` 文字之前，写法固定为：
   ```html
   <div class="shell-mark" role="img" aria-label="shell">
     <span class="shell-logo" aria-hidden="true"></span>
-    <span class="shell-prompt" aria-hidden="true">$</span>
+    <span class="shell-word">shell</span>
+  </div>
   ```
   `.shell-logo` 用 `mask` 引用 `assets/icons/mark-white.svg`（源码中写 `../icons/mark-white.svg`），填充与 `.shell-word` 相同的线性渐变，共用 `shell-sheen 9s linear infinite` 与 em 位移关键帧，保证图标与 logo 文字流光同步、循环无跳变；不改动 `.shell-mark` 原有对齐结构。
 - **二 / 三级页头部品牌图标**：**二级 / 三级页面**（凡含 `<header class="hero">` 的页面：文库与工具目录页、各功能页、文库正文页、工具详情页）必须在 `.crumb` 面包屑之后、标题（`<h1>` 或 `.hero-title`）之前插入图标块，位置与写法固定：

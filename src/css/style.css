@@ -569,13 +569,6 @@ nav,
   z-index:-1;
   pointer-events:none;
 }
-.shell-prompt{
-  font-size:.4em;
-  font-weight:400;
-  color:var(--green);
-  opacity:.85;
-  transform:translateY(-.12em);
-}
 /* 流光品牌图标：与 .shell-word 共用渐变、9s 节奏和 em 位移，相位始终一致 */
 .shell-logo{
   flex:0 0 auto;

@@ -3,11 +3,14 @@
  * ------------------------------------------------------------
  * 声明文案的唯一数据源。页面按需引用：
  *
- *   1) 首页（声明放在正文展示）：
- *        <div id="site-decl"></div>          <- 声明注入到正文
- *        <div id="site-footer"></div>        <- 站尾只保留仓库与状态
+ *   1) 首页（不展示声明，站尾只保留仓库与状态）：
+ *        <div id="site-footer" data-no-decl></div>
  *
- *   2) 内容页（声明放在站尾）：
+ *   2) 需要正文声明位（声明注入到正文，站尾只保留仓库与状态）：
+ *        <div id="site-decl"></div>
+ *        <div id="site-footer"></div>
+ *
+ *   3) 内容页（声明放在站尾）：
  *        <div id="site-footer" data-safety></div>
  *        <- 站尾带声明；data-safety 追加内容级安全提示
  *
@@ -83,8 +86,8 @@
     var footerHost = document.getElementById('site-footer');
     var declHost = document.getElementById('site-decl');
 
-    // 正文已有声明位，则站尾不再重复声明
-    var declInFooter = !declHost;
+    // 正文已有声明位或显式 data-no-decl，则站尾不显示声明
+    var declInFooter = !declHost && !!footerHost && !footerHost.hasAttribute('data-no-decl');
 
     if (declHost && declHost.getAttribute('data-filled') !== '1') {
       declHost.innerHTML = declParagraphs();
