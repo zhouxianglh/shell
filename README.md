@@ -52,7 +52,7 @@ shell/
 │   ├── js/*.js             # 由 src/js 压缩生成
 │   ├── audio/*.m4a|mp3     # 歌词页音频（必须随部署下发）
 │   ├── docs/               # 页面附件：指南 PDF / 诊疗记录 MD
-│   ├── icons/              # 站点图标源（b-peach）：mark-white.svg（深色主题用）/ mark-*-1024.png / avatar-1024.png
+│   ├── icons/              # 站点图标源（b-peach）：mark-white.svg（深色主题用）/ mark-*-1024.png / avatar-1024.png / avatar-512.png
 │   └── og-cover.png        # 社交分享封面 1200×630
 ├── tools/
 │   ├── build.mjs           # 构建：src → assets（压缩）
