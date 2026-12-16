@@ -113,6 +113,16 @@
     setBar('res-disk-bar', srv.disk && srv.disk.percent);
   }
 
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    for (var k in attrs) {
+      if (Object.prototype.hasOwnProperty.call(attrs, k)) node.setAttribute(k, attrs[k]);
+    }
+    return node;
+  }
+
   function buildChart(points) {
     var W = 680, H = 220;
     var L = 44, R = 12, T = 14, B = 26;
@@ -130,12 +140,31 @@
       return T + (1 - p / 100) * ph;
     }
 
-    var parts = [];
-    parts.push('<svg class="dash-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="近 7 天 CPU、内存、磁盘趋势">');
+    var svg = svgEl('svg', {
+      'class': 'dash-svg',
+      viewBox: '0 0 ' + W + ' ' + H,
+      role: 'img',
+      'aria-label': '近 7 天 CPU、内存、磁盘趋势'
+    });
+
+    function addText(tx, ty, text, anchor) {
+      var t = svgEl('text', {
+        'class': 'dc-tick',
+        x: tx,
+        y: ty,
+        'text-anchor': anchor || 'start'
+      });
+      t.textContent = text;
+      svg.appendChild(t);
+    }
+
     for (var g = 0; g <= 100; g += 25) {
       var gy = y(g).toFixed(1);
-      parts.push('<line class="dc-grid" x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '"/>');
-      parts.push('<text class="dc-tick" x="' + (L - 6) + '" y="' + (Number(gy) + 4).toFixed(1) + '" text-anchor="end">' + g + '</text>');
+      svg.appendChild(svgEl('line', {
+        'class': 'dc-grid',
+        x1: L, y1: gy, x2: W - R, y2: gy
+      }));
+      addText(L - 6, (Number(gy) + 4).toFixed(1), String(g), 'end');
     }
     for (var s = 0; s < series.length; s++) {
       var se = series[s];
@@ -147,22 +176,30 @@
         if (!started) { d += 'M' + x(i).toFixed(1) + ' ' + y(v).toFixed(1); started = true; }
         else { d += ' L' + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }
       }
-      if (started) parts.push('<path class="dc-line ' + se.cls + '" d="' + d + '"/>');
+      if (started) {
+        svg.appendChild(svgEl('path', {
+          'class': 'dc-line ' + se.cls,
+          d: d
+        }));
+      }
     }
-    parts.push('<text class="dc-tick" x="' + L + '" y="' + (H - 6) + '">' + shortTime(points[0].t) + '</text>');
-    parts.push('<text class="dc-tick" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + shortTime(points[n - 1].t) + '</text>');
-    parts.push('</svg>');
-    return parts.join('');
+    addText(L, H - 6, shortTime(points[0].t));
+    addText(W - R, H - 6, shortTime(points[n - 1].t), 'end');
+    return svg;
   }
 
   function renderHistory(points) {
     var wrap = $('dash-chart');
     if (!wrap) return;
+    wrap.textContent = '';
     if (!points || points.length < 2) {
-      wrap.innerHTML = '<p class="dash-empty">暂无趋势数据（每 2 小时采样一次，随运行时间逐步累积）。</p>';
+      var empty = document.createElement('p');
+      empty.className = 'dash-empty';
+      empty.textContent = '暂无趋势数据（每 2 小时采样一次，随运行时间逐步累积）。';
+      wrap.appendChild(empty);
       return;
     }
-    wrap.innerHTML = buildChart(points);
+    wrap.appendChild(buildChart(points));
   }
 
   function loadLive() {

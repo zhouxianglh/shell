@@ -32,31 +32,31 @@
   var ovBtn = document.getElementById('ovBtn');
 
   /* ---- 取 :root 变量 ---- */
-  function cssVar(name, fallback) {
-    var v = getComputedStyle(document.documentElement).getPropertyValue(name);
-    v = (v || '').trim();
-    return v || fallback;
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   }
 
   var T = {
-    bg: cssVar('--bg-elev-2', '#1c2128'),
-    grid: cssVar('--border', '#30363d'),
-    white: cssVar('--text-invert', '#ffffff'),
-    shade: cssVar('--bg', '#0d1117')
+    bg: cssVar('--bg-elev-2'),
+    grid: cssVar('--border'),
+    white: cssVar('--text-invert'),
+    shade: cssVar('--bg')
   };
 
   var SHAPES = {
-    I: { m: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]], color: cssVar('--blue', '#58a6ff') },
-    J: { m: [[1, 0, 0], [1, 1, 1], [0, 0, 0]], color: cssVar('--blue-dim', '#1f6feb') },
-    L: { m: [[0, 0, 1], [1, 1, 1], [0, 0, 0]], color: cssVar('--accent-orange', '#ffa657') },
-    O: { m: [[1, 1], [1, 1]], color: cssVar('--yellow', '#d29922') },
-    S: { m: [[0, 1, 1], [1, 1, 0], [0, 0, 0]], color: cssVar('--green', '#3fb950') },
-    T: { m: [[0, 1, 0], [1, 1, 1], [0, 0, 0]], color: cssVar('--purple', '#bc8cff') },
-    Z: { m: [[1, 1, 0], [0, 1, 1], [0, 0, 0]], color: cssVar('--red', '#f85149') }
+    I: { m: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]], color: cssVar('--blue') },
+    J: { m: [[1, 0, 0], [1, 1, 1], [0, 0, 0]], color: cssVar('--blue-dim') },
+    L: { m: [[0, 0, 1], [1, 1, 1], [0, 0, 0]], color: cssVar('--accent-orange') },
+    O: { m: [[1, 1], [1, 1]], color: cssVar('--yellow') },
+    S: { m: [[0, 1, 1], [1, 1, 0], [0, 0, 0]], color: cssVar('--green') },
+    T: { m: [[0, 1, 0], [1, 1, 1], [0, 0, 0]], color: cssVar('--purple') },
+    Z: { m: [[1, 1, 0], [0, 1, 1], [0, 0, 0]], color: cssVar('--red') }
   };
 
   var TYPES = ['I', 'J', 'L', 'O', 'S', 'T', 'Z'];
   var SCORE_TABLE = [0, 100, 300, 500, 800];
+  /* 触屏按钮按 DOM 顺序映射动作，不在 HTML 写 data-* */
+  var PAD_ACTIONS = ['left', 'rotate', 'right', 'down', 'drop', 'pause', 'reset'];
 
   var board = emptyBoard();
   var piece = null;
@@ -641,9 +641,10 @@
     }
   }
 
-  var padButtons = document.querySelectorAll('[data-action]');
-  Array.prototype.forEach.call(padButtons, function (btn) {
-    var name = btn.getAttribute('data-action');
+  var padButtons = document.querySelectorAll('.pad-btn');
+  Array.prototype.forEach.call(padButtons, function (btn, idx) {
+    var name = PAD_ACTIONS[idx];
+    if (!name) return;
     var repeatable = (name === 'left' || name === 'right' || name === 'down');
 
     btn.addEventListener('pointerdown', function (e) {

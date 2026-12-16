@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>俄罗斯方块 | shell</title>
 <meta name="description" content="shell 站内的俄罗斯方块小游戏：10×20 棋盘、七袋随机、幽灵落点、等级提速，键盘与触屏都能玩，最高分存本机。">
-<link rel="stylesheet" href="assets/css/style.css?v=d0b19abe">
+<link rel="stylesheet" href="assets/css/style.css?v=07c73680">
 <!-- seo:start -->
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://www.zhouxianglh.bond/tetris.html">
@@ -44,10 +44,6 @@
 
 <!-- ===== 头部 ===== -->
 <header class="hero">
-  <div class="hero-mark">
-    <img class="hero-mark-img" src="assets/icons/mark-white.svg" alt="shell 站点图标" width="48" height="48">
-    <span class="hero-mark-sheen" aria-hidden="true"></span>
-  </div>
   <div class="crumb">
     <a class="back" href="index.html">&larr; shell</a>
     <span class="slash">/</span>
@@ -55,6 +51,9 @@
     <span class="slash">/</span>
     <span>tetris.html</span>
     <span class="tag">public · playable</span>
+  </div>
+  <div class="hero-mark">
+    <img class="hero-mark-img" src="assets/icons/mark-white.svg" alt="shell 站点图标" width="140" height="140">
   </div>
   <h1><span class="hash">#</span>俄罗斯方块</h1>
   <p class="hero-desc">十列、二十行，七种方块循环落下。把空隙填平就能消行，消得越多下落越快。键盘和触屏都能玩，最高分存在本机。</p>
@@ -82,13 +81,13 @@
 
       <!-- 触屏操作 -->
       <div class="touch-pad" aria-label="触屏操作">
-        <button class="pad-btn" type="button" data-action="left" aria-label="左移">&larr;</button>
-        <button class="pad-btn" type="button" data-action="rotate" aria-label="顺时针旋转">&#8635;</button>
-        <button class="pad-btn" type="button" data-action="right" aria-label="右移">&rarr;</button>
-        <button class="pad-btn" type="button" data-action="down" aria-label="下移">&darr;</button>
-        <button class="pad-btn span-2" type="button" data-action="drop" aria-label="直接落底">落底</button>
-        <button class="pad-btn span-2" type="button" data-action="pause" aria-label="暂停或继续">暂停 / 继续</button>
-        <button class="pad-btn" type="button" data-action="reset" aria-label="重新开始">重开</button>
+        <button class="pad-btn" type="button" aria-label="左移">&larr;</button>
+        <button class="pad-btn" type="button" aria-label="顺时针旋转">&#8635;</button>
+        <button class="pad-btn" type="button" aria-label="右移">&rarr;</button>
+        <button class="pad-btn" type="button" aria-label="下移">&darr;</button>
+        <button class="pad-btn span-2" type="button" aria-label="直接落底">落底</button>
+        <button class="pad-btn span-2" type="button" aria-label="暂停或继续">暂停 / 继续</button>
+        <button class="pad-btn" type="button" aria-label="重新开始">重开</button>
       </div>
     </div>
 
@@ -142,7 +141,7 @@
 
 <div id="site-footer"></div>
 
-<script src="assets/js/tetris.js?v=e4f118fe"></script>
+<script src="assets/js/tetris.js?v=713c0216"></script>
 <script src="assets/js/site-footer.js?v=158ff354"></script>
 </body>
 </html>

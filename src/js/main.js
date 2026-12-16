@@ -47,7 +47,7 @@
       if (offsets[i] >= 0 && offsets[i] <= y) current = i;
     }
     for (var j = 0; j < links.length; j++) {
-      links[j].classList.toggle('active', j === current);
+      links[j].classList.toggle('is-active', j === current);
     }
   }
 

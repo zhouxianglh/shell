@@ -18,7 +18,7 @@
    15 404 页（404.html）
    16 歌词页 · 内联音乐播放器（music-player.js）
    17 服务器状态仪表盘（server-status.html）
-   18 头部流光图标（二级 / 三级页面 .hero）
+   18 流光品牌图标（首页 logo 左侧 / 二三级页头部左侧）
 
    约定：颜色 / 字体 / 间距一律取自 01 节变量，
    新增板块请沿用变量，不要硬编码色值。
@@ -52,10 +52,10 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif;
   /* 文库页专用：整页统一切到微软雅黑 */
   --read:"Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans SC",sans-serif;
-  /* 18 节 · 头部流光图标（色相与 --blue / --text-invert 同源） */
-  --mark-size:96px;
+  /* 18 节 · 流光品牌图标（色相与 --blue / --text-invert 同源） */
+  --mark-size:140px;
+  --mark-gap:32px;
   --mark-glow:rgba(88,166,255,.55);
-  --mark-sheen:rgba(255,255,255,.62);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -164,7 +164,7 @@ nav{
   text-decoration:none;
 }
 .nav-inner a:hover{color:var(--text-strong);border-bottom-color:var(--border);text-decoration:none;}
-.nav-inner a.active{color:var(--blue);border-bottom-color:var(--blue);}
+.nav-inner a.is-active{color:var(--blue);border-bottom-color:var(--blue);}
 
 /* ---------- 主体 ---------- */
 main{max-width:1000px;margin:0 auto;padding:0 24px 90px;width:100%;}
@@ -230,7 +230,7 @@ code{
 .alert{
   border:1px solid var(--border);
   border-left:4px solid var(--blue);
-  background:rgba(56,139,253,.08);
+  background:rgba(88,166,255,.08);
   border-radius:6px;
   padding:12px 16px;
   margin:16px 0;
@@ -246,9 +246,9 @@ code{
 }
 .alert p{font-size:14.5px;color:var(--text);margin-bottom:6px;line-height:1.8;}
 .alert p:last-child{margin-bottom:0;}
-.alert.ok{border-left-color:var(--green);background:rgba(46,160,67,.09);}
+.alert.ok{border-left-color:var(--green);background:rgba(63,185,80,.09);}
 .alert.ok .a-title{color:var(--green);}
-.alert.warn{border-left-color:var(--yellow);background:rgba(187,128,9,.1);}
+.alert.warn{border-left-color:var(--yellow);background:rgba(210,153,34,.1);}
 .alert.warn .a-title{color:var(--yellow);}
 .alert.danger{border-left-color:var(--red);background:rgba(248,81,73,.08);}
 .alert.danger .a-title{color:var(--red);}
@@ -406,6 +406,7 @@ table tr:last-child td{border-bottom:none;}
   padding:16px 14px 8px;
   margin:16px 0;
 }
+.figure-tight{margin:12px 0 16px;background:var(--bg);}
 .figure svg{display:block;width:100%;height:auto;}
 .figure figcaption{
   font-family:var(--mono);
@@ -418,6 +419,26 @@ table tr:last-child td{border-bottom:none;}
 }
 .svg-t{font-family:var(--mono);font-size:11px;fill:var(--muted);letter-spacing:.02em;}
 .svg-h{font-family:var(--mono);font-size:11px;fill:var(--text);}
+/* 示意图 SVG 配色类：替代 HTML 内的硬编码 fill / stroke */
+.svg-fill-ghost{fill:var(--text-ghost);}
+.svg-fill-dim{fill:var(--text-dim);}
+.svg-fill-border{fill:var(--border);}
+.svg-fill-elev{fill:var(--bg-elev-2);}
+.svg-fill-blue{fill:var(--blue);}
+.svg-fill-green{fill:var(--green);}
+.svg-fill-purple{fill:var(--purple);}
+.svg-fill-red{fill:var(--red);}
+.svg-fill-yellow{fill:var(--yellow);}
+.svg-stroke-border{stroke:var(--border);}
+.svg-stroke-soft{stroke:var(--border-soft);}
+.svg-stroke-ghost{stroke:var(--text-ghost);}
+.svg-stroke-muted{stroke:var(--muted);}
+.svg-stroke-invert{stroke:var(--text);}
+.svg-stroke-blue{stroke:var(--blue);}
+.svg-stroke-green{stroke:var(--green);}
+.svg-stroke-purple{stroke:var(--purple);}
+.svg-stroke-red{stroke:var(--red);}
+.svg-stroke-yellow{stroke:var(--yellow);}
 
 /* 花式格子 */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
@@ -555,6 +576,25 @@ nav,
   opacity:.85;
   transform:translateY(-.12em);
 }
+/* 流光品牌图标：与 .shell-word 共用渐变、9s 节奏和 em 位移，相位始终一致 */
+.shell-logo{
+  flex:0 0 auto;
+  align-self:center;
+  width:.86em;
+  height:.86em;
+  margin-right:.02em;
+  background:linear-gradient(100deg,
+    var(--text-strong) 0%,
+    var(--blue) 26%,
+    var(--purple) 50%,
+    var(--text-strong) 74%,
+    var(--text-strong) 100%);
+  background-size:10em 100%;
+  -webkit-mask:url("../icons/mark-white.svg") center / contain no-repeat;
+  mask:url("../icons/mark-white.svg") center / contain no-repeat;
+  filter:drop-shadow(0 0 .14em var(--mark-glow));
+  animation:shell-sheen 9s linear infinite;
+}
 .shell-word{
   font-size:1em;
   background:linear-gradient(100deg,
@@ -562,25 +602,18 @@ nav,
     var(--blue) 26%,
     var(--purple) 50%,
     var(--text-strong) 74%,
-    var(--blue) 100%);
-  background-size:260% 100%;
+    var(--text-strong) 100%);
+  background-size:10em 100%;
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
   color:transparent;
   animation:shell-sheen 9s linear infinite;
 }
+/* 用 em 位移：图标与文字在相同字号下走过相同距离，不会出现两套动画错位 */
 @keyframes shell-sheen{
-  0%{background-position:0% 50%;}
-  100%{background-position:260% 50%;}
-}
-.shell-caret{
-  display:inline-block;
-  width:.085em;
-  height:.76em;
-  background:var(--blue);
-  transform:translateY(.02em);
-  animation:shell-blink 1.05s step-end infinite;
+  0%{background-position:0em 50%;}
+  100%{background-position:-10em 50%;}
 }
 @keyframes shell-blink{
   0%,49%{opacity:1;}
@@ -833,13 +866,10 @@ nav,
 @media (prefers-reduced-motion:reduce){
   /* 平滑滚动也算动效，一并关掉 */
   html{scroll-behavior:auto;}
+  .shell-logo,
   .shell-word{
     animation:none;
-    background-position:0% 50%;
-  }
-  .shell-caret{
-    animation:none;
-    opacity:1;
+    background-position:0em 50%;
   }
   .decl-title .dot{animation:none;}
   .nf-digits{animation:none;background-position:0% 50%;}
@@ -1668,93 +1698,34 @@ body.read .crumb{letter-spacing:.06em;}
 }
 
 /* ============================================================
-   18 · 头部流光图标（二级 / 三级页面 .hero 右上角）
+   18 · 流光品牌图标（二 / 三级页面 .hero 左侧）
    ------------------------------------------------------------
    图标源：assets/icons/mark-white.svg（站点图标浅色版，深色主题用）。
-   结构：.hero-mark 定位容器 → ::before 流光环（锥形渐变旋转）
-        → ::after 底盘 → .hero-mark-img 图标 → .hero-mark-sheen 扫光。
-   约定：只新增类，不改原有规则；.hero 仅补 position:relative
-        作为定位上下文，不产生任何视觉变化。
+   样式与首页 logo 左侧图标一致：只保留剪影本体和蓝色柔光，不做圆圈。
+   位置：.hero 在 .crumb 之后、标题之前放 .hero-mark，左浮动在标题块
+        左侧；.hero 只补 display:flow-root 包住浮动，不改其它规则。
    ============================================================ */
-.hero{position:relative;}
-
+.hero{
+  display:flow-root;
+}
 .hero-mark{
-  position:absolute;
-  top:36px;
-  right:24px;
+  float:left;
   width:var(--mark-size);
   height:var(--mark-size);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  isolation:isolate;
-}
-/* 流光环：一条沿圆周流动的光带 */
-.hero-mark::before{
-  content:"";
-  position:absolute;
-  inset:-6px;
-  border-radius:50%;
-  background:conic-gradient(from 0deg,transparent 0deg,var(--blue) 60deg,var(--purple) 150deg,var(--accent-orange) 220deg,transparent 300deg);
-  filter:drop-shadow(0 0 8px var(--mark-glow));
-  animation:mark-flow 4.8s linear infinite;
-  z-index:-2;
-}
-/* 底盘：把图标从页面背景里托出来 */
-.hero-mark::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  background:var(--bg-elev);
-  border:1px solid var(--border);
-  box-shadow:0 0 0 4px var(--bg),0 10px 34px -8px var(--mark-glow);
-  z-index:-1;
+  margin:2px var(--mark-gap) 14px 0;
 }
 .hero-mark-img{
-  width:64%;
-  height:64%;
+  width:100%;
+  height:100%;
   display:block;
-  filter:drop-shadow(0 0 12px var(--mark-glow));
+  filter:drop-shadow(0 0 14px var(--mark-glow)) drop-shadow(0 0 34px var(--mark-glow));
 }
-/* 扫光：一道斜向高光周期性掠过图标 */
-.hero-mark-sheen{
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  overflow:hidden;
-  pointer-events:none;
-}
-.hero-mark-sheen::before{
-  content:"";
-  position:absolute;
-  top:-40%;
-  left:0;
-  width:44%;
-  height:180%;
-  background:linear-gradient(90deg,transparent,var(--mark-sheen),transparent);
-  transform:translateX(-150%) rotate(20deg);
-  animation:mark-sheen 3.6s ease-in-out infinite;
-}
-
-@keyframes mark-flow{to{transform:rotate(360deg);}}
-@keyframes mark-sheen{
-  0%,58%{transform:translateX(-150%) rotate(20deg);}
-  100%{transform:translateX(280%) rotate(20deg);}
-}
-
 @media (max-width:860px){
-  /* 窄屏：缩小并上移到面包屑上方，避免压住标题 */
+  /* 窄屏：缩小并收紧留白，仍位于标题左侧 */
   .hero-mark{
-    top:8px;
-    right:12px;
-    width:52px;
-    height:52px;
+    width:64px;
+    height:64px;
+    margin:1px 16px 8px 0;
   }
-  .hero-mark::before{inset:-3px;}
-}
-@media (prefers-reduced-motion:reduce){
-  .hero-mark::before,
-  .hero-mark-sheen::before{animation:none;}
 }
 
