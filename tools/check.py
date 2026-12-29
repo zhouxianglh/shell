@@ -43,6 +43,8 @@ CONTAINER_TAGS = [
 ]
 
 VOID_ATTRS = ("http://", "https://", "//", "mailto:", "tel:", "data:", "javascript:")
+# 资源由 Cloudflare R2 的 /r2/* Worker 提供，仓库里不再保存本地副本。
+R2_MANAGED_PREFIXES = ("/r2/text/", "/r2/audio/", "/r2/software/")
 
 
 def add(level, page, msg):
@@ -146,6 +148,11 @@ def check_links(page, text):
 
         path = url.split("?")[0].split("#")[0]
         if not path:
+            continue
+        if path.startswith(R2_MANAGED_PREFIXES):
+            # 由 /r2/* Worker 代理到 R2，不检查本地文件；但禁止路径穿越。
+            if "/../" in path or path.endswith("/.."):
+                add(ERROR, page, "R2 链接包含路径穿越：%s" % url)
             continue
         if path.startswith("/"):
             # 站点根相对路径：仓库根目录就是站点根目录

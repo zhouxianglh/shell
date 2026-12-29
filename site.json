@@ -18,6 +18,7 @@
     "surfskate.html": ["0.8", "monthly"],
     "tools-image-android.html": ["0.8", "monthly"],
     "tools-image-win.html": ["0.8", "monthly"],
+    "tools-myzip.html": ["0.8", "monthly"],
     "tetris.html": ["0.7", "monthly"],
     "psoriasis.html": ["0.7", "monthly"]
   }

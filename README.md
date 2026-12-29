@@ -26,9 +26,10 @@ shell/
 ├── index.html              # 首页：站名 + 功能卡（跳转）
 ├── 404.html                # 404：大号 404 + 随机诗句（Nginx error_page 接管）
 ├── library.html            # 目录页：文库三分部（歌词 / 文章 / 诗词）
-├── tools.html              # 目录页：开源工具列表（Android / Windows 各一款）
+├── tools.html              # 目录页：开源工具列表（Android / Windows / MyZip）
 ├── tools-image-android.html # 详情页：桃花源 PeachGallery（功能 / 开源地址 / 下载）
 ├── tools-image-win.html    # 详情页：图片浏览器 ImageBrowser（功能 / 开源地址 / 下载）
+├── tools-myzip.html        # 详情页：MyZip 图片 / 视频压缩（功能 / 开源地址 / 下载）
 ├── lyrics-*.html           # 歌词页：Baby Blue / 答案在风中飘扬 / 你不要那样看着我的眼睛
 ├── prose-*.html            # 文章页：僵尸新娘·求婚词 / 下厨房 slogan / 小王子 / 与妻书
 ├── poetry-*.html           # 诗词页：诗经 15 首 / 苏轼 5 篇 / 辛弃疾 11 首
@@ -50,8 +51,6 @@ shell/
 ├── assets/                 # 构建产物 + 静态资源（随仓库部署）
 │   ├── css/style.css       # 由 src/css 压缩生成
 │   ├── js/*.js             # 由 src/js 压缩生成
-│   ├── audio/*.m4a|mp3     # 歌词页音频（必须随部署下发）
-│   ├── docs/               # 页面附件：指南 PDF / 诊疗记录 MD
 │   ├── icons/              # 站点图标源（b-peach）：mark-white.svg（深色主题用）/ mark-*-1024.png / avatar-1024.png / avatar-512.png
 │   └── og-cover.png        # 社交分享封面 1200×630
 ├── tools/
@@ -61,7 +60,8 @@ shell/
 ├── server/                 # 服务器端脚本（不随静态站部署，见「服务器状态监控」）
 │   ├── server-status.sh    # 采集服务器 / Nginx / Xray 状态，输出 JSON
 │   ├── server-status.service / .timer            # 实时快照，每 30 秒
-│   └── server-status-history.service / .timer    # 历史采样，每 2 小时
+│   ├── server-status-history.service / .timer    # 历史采样，每 2 小时
+│   └── r2-worker/index.js  # Cloudflare Worker：/r2/* → R2 同源网关（防盗链 / Range / 缓存）
 ├── package.json            # 构建脚本与 devDependency（esbuild）
 ├── .editorconfig           # UTF-8 / LF / 缩进
 ├── .gitattributes          # 二进制文件规则（含音频）
@@ -70,7 +70,7 @@ shell/
 
 ### 页面清单
 
-共 21 个页面，19 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
+共 22 个页面，20 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
@@ -87,9 +87,10 @@ shell/
 | 文库 · 诗词 | `poetry-shijing.html` | 《诗经》15 首 |
 | 文库 · 诗词 | `poetry-sushi.html` | 苏轼 4 首词 + 《后赤壁赋》 |
 | 文库 · 诗词 | `poetry-xinqiji.html` | 辛弃疾 11 首 |
-| 工具（目录） | `tools.html` | 开源工具列表：Android 相册 / Windows 图片浏览器 |
-| 工具 · 桃花源 | `tools-image-android.html` | PeachGallery：浏览 / 幻灯片 / 视频 / 找重，附 1.0 版 APK 下载 |
-| 工具 · 图片浏览器 | `tools-image-win.html` | ImageBrowser：预览 / 压缩转换 / 找相似 / 整理，附 v2.0 版下载 |
+| 工具（目录） | `tools.html` | 开源工具列表：PeachGallery / ImageBrowser / MyZip |
+| 工具 · 桃花源 | `tools-image-android.html` | PeachGallery：浏览 / 幻灯片 / 视频 / 找重，附 1.1 版 APK 下载 |
+| 工具 · 图片浏览器 | `tools-image-win.html` | ImageBrowser：预览 / 压缩转换 / 找相似 / 整理，附 v2.0 版 EXE 下载 |
+| 工具 · MyZip | `tools-myzip.html` | MyZip：格式识别 / 图片与视频压缩 / GPU 加速，附 v1.4 版 ZIP 下载 |
 | 双截棍棍花 | `guide.html` | 8 节教学 |
 | 陆地冲浪板 | `surfskate.html` | 7 节教学 |
 | 俄罗斯方块 | `tetris.html` | 10 × 20 棋盘小游戏 |
@@ -119,7 +120,7 @@ shell/
 - **隐藏入口（服务器状态页）**：在首页连续点击站名 logo（`.shell-mark`）5 次跳转到 `server-status.html`，实现于 `home.js`，不改变视觉、无明示提示；
 - **章节导航高亮**：`main.js`，页面存在 `.nav-inner` 时自动生效；
 - **404 随机诗句**：`notfound.js`，数据在文件顶部 `VERSES`；HTML 里的那句是无脚本兜底，须与 `VERSES[0]` 一致；
-- **歌词页音乐播放器**：`music-player.js`，内联在正文小节标题（h2）旁；音频路径按页面映射在 `SONGS` 常量里。默认不播放，点击后单曲循环（`audio.loop`）、`preload="none"`（点播放才拉取）、无进度条不可拖动，再点一次暂停。新增歌词页带音频时：音频放 `assets/audio/`（ASCII 文件名），在 `SONGS` 加一条映射；
+- **歌词页音乐播放器**：`music-player.js`，内联在正文小节标题（h2）旁；音频路径按页面映射在 `SONGS` 常量里。默认不播放，点击后单曲循环（`audio.loop`）、`preload="none"`（点播放才拉取）、无进度条不可拖动，再点一次暂停。新增歌词页带音频时：音频上传到 R2 的 `MyWeb/audio/`（ASCII 文件名，经 `/r2/audio/` 访问），在 `SONGS` 加一条映射；
 - **首页 logo 流光图标**：图标固定在 `.shell-mark` 内、`shell` 文字之前，写法固定为：
   ```html
   <div class="shell-mark" role="img" aria-label="shell">
@@ -183,7 +184,7 @@ python tools/check.py # 提交前自检（0 error 才可提交）
 
 构建只做**压缩**，不打包、不改 HTML：`src/css/*.css` → `assets/css/*.css`、`src/js/*.js` → `assets/js/*.js`。产物入库，服务器无需 Node。
 
-部署：纯静态，把仓库文件放入任意静态托管即可。**应排除的开发文件**：`README.md` / `LICENSE` / `tools/` / `src/` / `site.json` / `package.json` / `package-lock.json` / `.gitignore` / `.editorconfig` / `.gitattributes`（`node_modules/` 已被 `.gitignore` 排除，不进仓库）。`assets/audio/` 必须随部署下发。
+部署：纯静态，把仓库文件放入任意静态托管即可。**应排除的开发文件**：`README.md` / `LICENSE` / `tools/` / `src/` / `site.json` / `package.json` / `package-lock.json` / `.gitignore` / `.editorconfig` / `.gitattributes` / `server/`（`node_modules/` 已被 `.gitignore` 排除，不进仓库）。文本附件、音频与软件包不在仓库内，统一经 Cloudflare R2 的 `/r2/*` Worker 提供，见第四节。
 
 速度说明：压缩可减少传输体积；访问延迟的主因在网络路由（Cloudflare 免费版回源），建议在 Cloudflare 对 `.html` 设短缓存（或 CDN 加速）以降低 TTFB。
 
@@ -268,32 +269,47 @@ location = /nginx_status {
 
 ---
 
-## 四、服务器与 CDN 配置
+## 四、R2、服务器与 CDN 配置
 
-以下配置作用于**服务器端 / Cloudflare**，不在仓库的静态文件中，改动需登录服务器或 Cloudflare 控制台（详见线上 `https-site.conf`）。
+以下配置作用于 **Cloudflare R2 / Worker / 服务器端 Nginx**，改动需在 Cloudflare 控制台或服务器上进行（Nginx 配置见线上 `https-site.conf`）。
 
-### 1. 缓存策略
+### 1. R2 存储与 `/r2/*` Worker
 
+文本附件、音频与软件包不再放仓库或 VPS，统一存放在 Cloudflare R2 桶 `zhouxianglh` 的 `MyWeb/` 下，网站通过同源 Worker 访问：
+
+| 类型 | R2 对象键 | 网站路径 |
+|---|---|---|
+| 文本附件 | `MyWeb/text/中国银屑病诊疗指南（2023版）.pdf`、`MyWeb/text/银血病.2026.12.诊疗记录.md` | `/r2/text/<URL 编码文件名>` |
+| 音频 | `MyWeb/audio/baby-blue.m4a`、`blowing-in-the-wind.m4a`、`dont-look-at-me.mp3` | `/r2/audio/<文件名>` |
+| 软件包 | `MyWeb/software/image-android.apk`、`ImageBrowser.exe`、`MyZip.zip` | `/r2/software/<文件名>` |
+
+- Worker 源码在 `server/r2-worker/index.js`，名称为 `shell-r2`，绑定 R2 桶 `zhouxianglh`（`BUCKET`），路由为 `www.zhouxianglh.bond/r2/*` 与 `zhouxianglh.bond/r2/*`。
+- 首次部署 / 更新 Worker：在 Cloudflare 控制台进入 Workers & Pages，创建或编辑 `shell-r2`，粘贴 `server/r2-worker/index.js`；在 Settings → Bindings 添加 R2 bucket 绑定，变量名 `BUCKET`、桶 `zhouxianglh`；再在 `zhouxianglh.bond` 的 Workers Routes 中添加上述两条路由。修改后分别用本站 Referer、第三方 Referer 与 `Range` 请求验证。
+- 只允许 `GET` / `HEAD`，且只放行 `MyWeb/text/`、`MyWeb/audio/`、`MyWeb/software/` 三个前缀；支持 `Range`（音频拖动 / 分段请求），文本 / 音频内联展示，软件包以附件下载。
+- Worker 按扩展名下发 `Content-Type`（`.md` 为 `text/markdown; charset=utf-8`），并在边缘缓存完整 GET 响应。R2 桶不开启 `r2.dev` 公开访问，避免绕过 Worker 与防盗链。
+- 更新资源：把文件上传到对应 R2 对象键；文件名不变的文本 / 音频更新后需在 Cloudflare 执行 Purge Cache，软件包更新后同步修改对应详情页链接与版本说明。
+
+### 2. 缓存策略
+
+- **R2 Worker**：软件包 `Cache-Control: public, max-age=31536000, immutable`；文本 / 音频 `public, max-age=604800`（7 天）。完整 GET 响应同时写入 Cloudflare 边缘缓存（Cache API）。
 - **源站 Nginx**（`https-site.conf`）：
   - `css|js|svg|ico|webmanifest|woff2` → `max-age=31536000, immutable`（文件名带内容哈希，可安全长缓存）；
-  - 内容型资源（`png|jpe?g|gif|webp|avif|m4a|mp3|aac|ogg|wav|flac|pdf|md|docx?|xlsx?|pptx?|zip|txt`）→ `max-age=31536000`；
+  - 仍保留在源站的图片等资源按原 `location ~*` 规则做防盗链与长缓存；
   - 其余走 `location /`：`max-age=0, s-maxage=300`（HTML 由 CDN 缓存 5 分钟，浏览器不缓存）。
-- **Cloudflare 缓存规则**：默认缓存列表不含 `m4a`、`md` 等扩展名，已通过 Cache Rule（`http_request_cache_settings` 阶段）将音乐 / 文档 / 图片扩展名统一设为 `cache: true`。
-- **注意**：缓存期 1 年且文件名固定，更新资源后需在 Cloudflare 手动 Purge Cache 才即时生效。
+- **注意**：音频 / 文本文件名固定且缓存 7 天，更新 R2 对象后需在 Cloudflare 手动 Purge Cache 才即时生效。
 
-### 2. 防盗链（Hotlink Protection）
+### 3. 防盗链（Hotlink Protection）
 
-双层防护，防止把本站当 OSS 外链：
+- **R2 Worker 层**：拒绝 `Sec-Fetch-Site: cross-site`；同站请求放行；其余请求校验 `Origin` / `Referer` 必须是 `https://www.zhouxianglh.bond` 或 `https://zhouxianglh.bond`（无 Referer 的直接访问 / 收藏夹 / 爬虫放行，与原策略一致）；第三方域名盗链返回 `403`。不返回通配 CORS 头。
+- **Nginx 源站层**：对仍留在源站的图片等资源使用 `valid_referers none blocked server_names ~\.zhouxianglh\.bond`——第三方域名盗链返回 `403`，空 Referer 放行；CSS / JS 不受影响。
+- **Cloudflare 层**：Hotlink Protection 开启（仅保护图片，音频 / 文档 / 软件包靠 Worker 层防护）。
 
-- **Nginx 源站层**：对内容型资源（图片 / 音频 / 文档）加 `valid_referers none blocked server_names ~\.zhouxianglh\.bond`——第三方域名盗链返回 `403`，空 Referer（直接输 URL、收藏夹、隐私模式、爬虫）放行；CSS / JS 不受影响。
-- **Cloudflare 层**：Hotlink Protection 开启（仅保护图片，音频 / 文档靠 Nginx 层兜底）。
+### 4. 源站 Markdown MIME 映射
 
-### 3. Markdown MIME 映射
-
-Nginx 默认 `mime.types` 不含 `.md`，浏览器会以 `application/octet-stream` 直接下载。已在 `mime.types` 补充：
+Nginx 默认 `mime.types` 不含 `.md`；如源站还需直接提供 `.md`，保留以下映射：
 
 ```nginx
 text/markdown                                     md;
 ```
 
-此后 `assets/docs/` 下的 `.md` 文件返回 `Content-Type: text/markdown`，可在浏览器在线预览。
+当前两份 `.md` / PDF 附件已迁移至 R2，由 Worker 返回 `Content-Type: text/markdown; charset=utf-8` 或 `application/pdf`，可在浏览器在线预览。

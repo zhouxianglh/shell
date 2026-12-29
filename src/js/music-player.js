@@ -18,19 +18,19 @@
 (function () {
   'use strict';
 
-  /* ---- 歌词页 → 音频（相对路径，站根） ---- */
+  /* ---- 歌词页 → 音频（站根，经 /r2/* Worker 读取 R2） ---- */
   var SONGS = {
     'lyrics-baby-blue.html': {
       title: 'Baby Blue',
-      src: 'assets/audio/baby-blue.m4a'
+      src: '/r2/audio/baby-blue.m4a'
     },
     'lyrics-blowing-in-the-wind.html': {
       title: '答案在风中飘扬',
-      src: 'assets/audio/blowing-in-the-wind.m4a'
+      src: '/r2/audio/blowing-in-the-wind.m4a'
     },
     'lyrics-dont-look-at-me.html': {
       title: '你不要那样看着我的眼睛',
-      src: 'assets/audio/dont-look-at-me.mp3'
+      src: '/r2/audio/dont-look-at-me.mp3'
     }
   };
 

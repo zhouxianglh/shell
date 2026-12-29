@@ -50,6 +50,7 @@ PAGE_KINDS = {
     "psoriasis.html": ("article", "Article", "direct", "银屑病"),
     "tools-image-android.html": ("article", "Article", "tools", "开源工具"),
     "tools-image-win.html": ("article", "Article", "tools", "开源工具"),
+    "tools-myzip.html": ("article", "Article", "tools", "开源工具"),
     "404.html": ("website", "WebPage", None, None),
     "server-status.html": ("website", "WebPage", None, None),
 }
