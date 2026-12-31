@@ -45,6 +45,7 @@ PAGE_KINDS = {
     "library.html": ("website", "CollectionPage", None, None),
     "tools.html": ("website", "CollectionPage", None, None),
     "tetris.html": ("website", "WebApplication", None, None),
+    "yijing.html": ("website", "CreativeWork", "direct", "易经八卦"),
     "guide.html": ("article", "Article", "direct", "双截棍"),
     "surfskate.html": ("article", "Article", "direct", "陆地冲浪板"),
     "psoriasis.html": ("article", "Article", "direct", "银屑病"),

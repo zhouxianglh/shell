@@ -1,6 +1,6 @@
 # shell
 
-个人静态站点：首页为极简跳转页，功能页（文库、开源工具、双截棍、陆地冲浪板、俄罗斯方块、银屑病科普）各自独立，找不到的地址落到一张带随机诗句的 404。
+个人静态站点：首页为极简跳转页，功能页（文库、开源工具、双截棍、陆地冲浪板、俄罗斯方块、银屑病科普、易经八卦）各自独立，找不到的地址落到一张带随机诗句的 404。
 
 技术形态：HTML + CSS + 原生 JS，纯静态。开发态源码在 `src/`，构建时仅做压缩（minify）输出到 `assets/`，产物入库、随仓库部署。
 
@@ -36,6 +36,7 @@ shell/
 ├── guide.html              # 功能页：双截棍棍花教学
 ├── surfskate.html          # 功能页：陆地冲浪板
 ├── tetris.html             # 功能页：俄罗斯方块小游戏
+├── yijing.html             # 功能页：易经八卦（点击卦盘起卦，四角显示《周易》原文）
 ├── psoriasis.html          # 功能页：银屑病科普（含附件下载）
 ├── site.json               # 站点常量：域名、站名、OG 封面、sitemap 优先级、noindex
 ├── robots.txt / sitemap.xml # 由 tools/seo.py 生成，勿手改
@@ -70,7 +71,7 @@ shell/
 
 ### 页面清单
 
-共 22 个页面，20 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
+共 23 个页面，21 个进 sitemap（`404.html` 与 `server-status.html` 除外）。
 
 | 页面 | 文件 | 说明 |
 |---|---|---|
@@ -94,6 +95,7 @@ shell/
 | 双截棍棍花 | `guide.html` | 8 节教学 |
 | 陆地冲浪板 | `surfskate.html` | 7 节教学 |
 | 俄罗斯方块 | `tetris.html` | 10 × 20 棋盘小游戏 |
+| 易经八卦 | `yijing.html` | 点击卦盘起卦：六十四卦跑马灯随机运转 3~9 秒定格，四角显示《周易》原文 |
 | 银屑病科普 | `psoriasis.html` | 依据 2023 版指南：诱因 / 治疗 / 药物 / 副作用，附个案解析与附件下载 |
 | 服务器状态 | `server-status.html` | 隐藏页：服务器 / Nginx / Xray 运行状态仪表盘；`noindex` |
 
@@ -109,7 +111,7 @@ shell/
 - 类名短横线连接（`.jump-card`），状态修饰用 `is-` 前缀；404 页类统一 `nf-` 前缀；
 - 页面内联 SVG 的配色统一用 05 节 `.svg-fill-*` / `.svg-stroke-*` 类，禁止在 HTML 写死 `fill` / `stroke` 色值或内联 `style`；
 - `.sr-only` 是唯一「视觉隐藏」类（保留屏幕阅读器可达）；
-- 断点统一 `860px`；动效须在 `@media (prefers-reduced-motion:reduce)` 中关闭（含 `scroll-behavior:smooth`）；
+- 断点统一 `860px`（易经八卦页四角面板另加 `560px` 单列断点）；动效须在 `@media (prefers-reduced-motion:reduce)` 中关闭（含 `scroll-behavior:smooth`）；
 - `:root` 声明 `color-scheme:dark`；
 - 文库正文页 `<body class="read">` 走阅读排版（微软雅黑、行距 2.0）；中英对照用 `.bi-pair`（`.bi-en` 上、`.bi-zh` 下）；诗词一篇一个 `.poem`；
 - 流光品牌图标（18 节）只用新增类：首页 `.shell-logo`；二 / 三级页 `.hero-mark` / `.hero-mark-img`。尺寸取 `--mark-size`、留白取 `--mark-gap`、光晕取 `--mark-glow`（均在 `:root` 声明，色相与 `--blue` / `--text-invert` 同源）；`.shell-logo` 与 `.shell-word` 共用 `shell-sheen` 渐变与 em 位移，相位保持一致；二 / 三级页只展示与首页同源的剪影图标和蓝色柔光，不加圆圈 / 底盘 / 扫光，且 `.hero` 仅补 `display:flow-root` 包住左浮动图标，不得改动其它原有规则；首页流光动效须在 `prefers-reduced-motion:reduce` 下关闭，窄屏（`860px`）下图标缩小并收紧留白。
@@ -121,6 +123,7 @@ shell/
 - **章节导航高亮**：`main.js`，页面存在 `.nav-inner` 时自动生效；
 - **404 随机诗句**：`notfound.js`，数据在文件顶部 `VERSES`；HTML 里的那句是无脚本兜底，须与 `VERSES[0]` 一致；
 - **歌词页音乐播放器**：`music-player.js`，内联在正文小节标题（h2）旁；音频路径按页面映射在 `SONGS` 常量里。默认不播放，点击后单曲循环（`audio.loop`）、`preload="none"`（点播放才拉取）、无进度条不可拖动，再点一次暂停。新增歌词页带音频时：音频上传到 R2 的 `MyWeb/audio/`（ASCII 文件名，经 `/r2/audio/` 访问），在 `SONGS` 加一条映射；
+- **易经八卦页**：`yijing.html` + `src/js/yijing.js` + `src/js/yijing-data.js`（`window.YIJING_DATA`：六十四卦的卦辞与六爻爻辞，只含经文，不含传文与白话）。页面中间是大八卦盘（外圈 64 卦扇区、中圈先天八卦、内圈当前卦象），四角面板在定格后显示原文：左上卦辞、右上初 / 二爻、左下三 / 四爻、右下五 / 上爻（乾附用九、坤附用六）。定卦规则固定：点击瞬间取 `ts = Date.now()`，`r = ts % 64`，`r === 0` 时取第 64 卦；跑马灯时长 `3000 + Math.random() * 6000` 毫秒，按 `easeOutCubic` 减速，末格必然落在目标卦，运转中再次点击忽略；页面同时显示时间戳、取余结果与运行时长便于核对。动效（星尘画布、盘面呼吸辉光、点击涟漪、轨道虚线旋转、逐字显现）须在 `prefers-reduced-motion:reduce` 下关闭；
 - **首页 logo 流光图标**：图标固定在 `.shell-mark` 内、`shell` 文字之前，写法固定为：
   ```html
   <div class="shell-mark" role="img" aria-label="shell">
@@ -196,7 +199,7 @@ python tools/check.py
 
 覆盖：DOCTYPE / `lang` / viewport / title / description、SEO 块与 canonical、JSON-LD 可解析、容器标签闭合、站内链接与锚点、重复 id、资源版本号与文件哈希一致、sitemap / robots 一致性、可达性、`src/css/style.css` 无硬编码色值。
 
-人工补查：三档宽度无横向滚动；站尾注入正常且全站页脚一致（仅绿色状态点 + 仓库链接，无声明与状态提示文案）；首页与 404 不出现内容级提示；首页 logo 左侧流光图标与文字动画同步；二级 / 三级页面头部左侧品牌图标（剪影 + 柔光，无圆圈特效）显示正常、窄屏不压标题；游戏页键盘与触屏均可操作；文库页链接真实存在且字典序、诗词页锚点全部命中；404 随机诗句不连续重复；歌词页音乐播放器点击可播放且单曲循环；首页连续点击站名 logo 5 次可跳转服务器状态页。
+人工补查：三档宽度无横向滚动；站尾注入正常且全站页脚一致（仅绿色状态点 + 仓库链接，无声明与状态提示文案）；首页与 404 不出现内容级提示；首页 logo 左侧流光图标与文字动画同步；二级 / 三级页面头部左侧品牌图标（剪影 + 柔光，无圆圈特效）显示正常、窄屏不压标题；游戏页键盘与触屏均可操作；易经八卦页点击卦盘能定格在「时间戳 mod 64」对应的一卦（余数 0 为第 64 卦）、四角原文完整且无白话；文库页链接真实存在且字典序、诗词页锚点全部命中；404 随机诗句不连续重复；歌词页音乐播放器点击可播放且单曲循环；首页连续点击站名 logo 5 次可跳转服务器状态页。
 
 ---
 

@@ -46,6 +46,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.zhouxianglh.bond/yijing.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.zhouxianglh.bond/psoriasis.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
