@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>易经八卦 | shell</title>
-<meta name="description" content="shell 站内的易经八卦：点击卦盘起卦，六十四卦跑马灯随机运转 3~9 秒后定格，四角显示《周易》原文的卦辞与六爻。">
-<link rel="stylesheet" href="assets/css/style.css?v=17ed09c4">
+<meta name="description" content="shell 站内的易经八卦：点击卦盘起卦，六十四卦跑马灯随机运转 3~9 秒后定格，卦盘正上方左栏显示《周易》经文、右栏显示《易传》传文。">
+<link rel="stylesheet" href="assets/css/style.css?v=997ee159">
 <!-- seo:start -->
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://www.zhouxianglh.bond/yijing.html">
@@ -26,7 +26,7 @@
 <meta property="og:site_name" content="shell">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="易经八卦 | shell">
-<meta property="og:description" content="shell 站内的易经八卦：点击卦盘起卦，六十四卦跑马灯随机运转 3~9 秒后定格，四角显示《周易》原文的卦辞与六爻。">
+<meta property="og:description" content="shell 站内的易经八卦：点击卦盘起卦，六十四卦跑马灯随机运转 3~9 秒后定格，卦盘正上方左栏显示《周易》经文、右栏显示《易传》传文。">
 <meta property="og:url" content="https://www.zhouxianglh.bond/yijing.html">
 <meta property="og:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
 <meta property="og:image:type" content="image/png">
@@ -35,15 +35,18 @@
 <meta property="og:image:alt" content="shell 个人静态站点 · 终端风格站点封面">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="易经八卦 | shell">
-<meta name="twitter:description" content="shell 站内的易经八卦：点击卦盘起卦，六十四卦跑马灯随机运转 3~9 秒后定格，四角显示《周易》原文的卦辞与六爻。">
+<meta name="twitter:description" content="shell 站内的易经八卦：点击卦盘起卦，六十四卦跑马灯随机运转 3~9 秒后定格，卦盘正上方左栏显示《周易》经文、右栏显示《易传》传文。">
 <meta name="twitter:image" content="https://www.zhouxianglh.bond/assets/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"易经八卦 | shell","headline":"易经八卦 | shell","url":"https://www.zhouxianglh.bond/yijing.html","description":"shell 站内的易经八卦：点击卦盘起卦，六十四卦跑马灯随机运转 3~9 秒后定格，四角显示《周易》原文的卦辞与六爻。","image":["https://www.zhouxianglh.bond/assets/og-cover.png"],"inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"shell","url":"https://www.zhouxianglh.bond/"},"articleSection":"易经八卦"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"shell","item":"https://www.zhouxianglh.bond/"},{"@type":"ListItem","position":2,"name":"易经八卦","item":"https://www.zhouxianglh.bond/yijing.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"易经八卦 | shell","headline":"易经八卦 | shell","url":"https://www.zhouxianglh.bond/yijing.html","description":"shell 站内的易经八卦：点击卦盘起卦，六十四卦跑马灯随机运转 3~9 秒后定格，卦盘正上方左栏显示《周易》经文、右栏显示《易传》传文。","image":["https://www.zhouxianglh.bond/assets/og-cover.png"],"inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"shell","url":"https://www.zhouxianglh.bond/"},"articleSection":"易经八卦"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"shell","item":"https://www.zhouxianglh.bond/"},{"@type":"ListItem","position":2,"name":"易经八卦","item":"https://www.zhouxianglh.bond/yijing.html"}]}]}</script>
 <!-- seo:end -->
 </head>
-<body>
+<body class="yj-body">
 
-<!-- ===== 头部 ===== -->
-<header class="hero">
+<!-- ===== 背景：纯黑夜空里的星辰 ===== -->
+<canvas class="yj-sky" id="yjSky" aria-hidden="true"></canvas>
+
+<!-- ===== 头部：只留面包屑 ===== -->
+<header class="hero yj-head">
   <div class="crumb">
     <a class="back" href="index.html">&larr; shell</a>
     <span class="slash">/</span>
@@ -52,60 +55,41 @@
     <span>yijing.html</span>
     <span class="tag">public · playable</span>
   </div>
-  <div class="hero-mark">
-    <img class="hero-mark-img" src="assets/icons/mark-white.svg" alt="shell 站点图标" width="140" height="140">
-  </div>
-  <h1><span class="hash">#</span>易经八卦</h1>
-  <p class="hero-desc">盘面外圈是六十四卦，中圈是先天八卦，内圈是当前这一卦的卦画。点一下卦盘，卦名沿着外圈跑马灯转起来，随机转 3 到 9 秒后停在一卦上，四个角落同时显示《周易》里这一卦的原文。</p>
-  <div class="stats">
-    <span><span class="dot"></span>定卦：<b>点击毫秒时间戳 mod 64</b></span>
-    <span>余数：<b>0 → 第 64 卦</b></span>
-    <span>运转：<b>随机 3 ~ 9 秒</b></span>
-    <span>原文：<b>卦辞 + 六爻</b></span>
-  </div>
+  <h1 class="sr-only">易经八卦</h1>
 </header>
 
 <main class="yj-main">
   <div class="yj-stage">
-    <canvas class="yj-sky" id="yjSky" aria-hidden="true"></canvas>
-
-    <!-- ===== 四角：《周易》原文 ===== -->
-    <section class="yj-corner yj-tl" id="yjTL" aria-label="卦辞">
-      <div class="yj-c-head"><span class="dot"></span><span class="yj-c-title">卦辞</span><span class="yj-c-name"></span></div>
-      <div class="yj-c-body"></div>
+    <!-- ===== 卦盘正上方：左易经 / 右易传 ===== -->
+    <section class="yj-text" id="yjText" aria-label="《周易》原文与《易传》">
+      <p class="yj-t-first" id="yjFirst"></p>
+      <div class="yj-t-cols">
+        <div class="yj-col yj-col-jing">
+          <h2 class="yj-col-title">易经</h2>
+          <div class="yj-col-body" id="yjJing"></div>
+        </div>
+        <div class="yj-col yj-col-zhuan">
+          <h2 class="yj-col-title">易传</h2>
+          <div class="yj-col-body" id="yjZhuan"></div>
+        </div>
+      </div>
     </section>
 
-    <section class="yj-corner yj-tr" id="yjTR" aria-label="初爻与二爻">
-      <div class="yj-c-head"><span class="dot"></span><span class="yj-c-title">初爻 · 二爻</span><span class="yj-c-name"></span></div>
-      <div class="yj-c-body"></div>
-    </section>
-
-    <section class="yj-corner yj-bl" id="yjBL" aria-label="三爻与四爻">
-      <div class="yj-c-head"><span class="dot"></span><span class="yj-c-title">三爻 · 四爻</span><span class="yj-c-name"></span></div>
-      <div class="yj-c-body"></div>
-    </section>
-
-    <section class="yj-corner yj-br" id="yjBR" aria-label="五爻与上爻">
-      <div class="yj-c-head"><span class="dot"></span><span class="yj-c-title">五爻 · 上爻</span><span class="yj-c-name"></span></div>
-      <div class="yj-c-body"></div>
-    </section>
-
-    <!-- ===== 中间：八卦盘 ===== -->
+    <!-- ===== 八卦盘 ===== -->
     <div class="yj-disc-wrap">
       <button class="yj-disc" id="yjDisc" type="button" aria-label="点击卦盘起卦">
-        <svg id="yjSvg" viewBox="0 0 1000 1000" role="img" aria-label="八卦盘：外圈六十四卦，中圈先天八卦，内圈当前卦象"></svg>
+        <svg id="yjSvg" viewBox="0 0 1000 1000" role="img" aria-label="八卦盘：外圈六十四卦，中圈先天八卦，中心太极"></svg>
       </button>
       <p class="yj-hint" id="yjHint">点击卦盘起卦</p>
-      <p class="yj-meta" id="yjMeta"></p>
-      <p class="yj-sr" id="yjStatus" role="status" aria-live="polite"></p>
+      <p class="sr-only" id="yjStatus" role="status" aria-live="polite"></p>
     </div>
   </div>
 </main>
 
 <div id="site-footer"></div>
 
-<script src="assets/js/yijing-data.js?v=8941e326"></script>
-<script src="assets/js/yijing.js?v=75d64d51"></script>
+<script src="assets/js/yijing-data.js?v=430be573"></script>
+<script src="assets/js/yijing.js?v=db7875f6"></script>
 <script src="assets/js/site-footer.js?v=1f1a8f76"></script>
 </body>
 </html>

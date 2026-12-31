@@ -56,6 +56,9 @@
   --mark-size:140px;
   --mark-gap:32px;
   --mark-glow:rgba(88,166,255,.55);
+  /* 19 节 · 易经八卦页：纯黑背景 + 经文用的宋体 */
+  --black:#000000;
+  --yj-serif:"Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -1659,37 +1662,27 @@ body.read .crumb{letter-spacing:.06em;}
 /* ============================================================
    19 · 易经八卦（yijing.html）
    ------------------------------------------------------------
-   中间是大八卦盘：外圈 64 卦（跑马灯）、中圈先天八卦、内圈当前卦象；
-   四角面板在定格后显示《周易》经文原文（卦辞 + 六爻），不做白话解释。
-   动效：星尘画布、盘面呼吸辉光、点击涟漪、轨道虚线旋转、逐字显现。
+   纯黑背景 + 星辰画布（闪烁 + 流星）；页首只留面包屑；
+   卦盘正上方是原文框：首行「第 X 卦 名 卦象：上卦上、下卦下」，
+   下面左栏易经（卦辞 + 六爻）、右栏易传（彖传 + 大象 + 小象，乾坤附文言），
+   原文框高度固定、超出部分框内滚动，不做白话解释；
+   下面是八卦盘：外圈 64 卦跑马灯、中圈先天八卦、中心太极。
+   页面不写任何计算过程与结果，定格后只显示经文与传文。
+   动效：星辰、盘面呼吸辉光、点击涟漪、太极自转、逐字显现。
+   起卦（卦盘转动）期间整个原文框连同边框一起隐藏，只占位不显示。
    ============================================================ */
-.yj-main{max-width:1180px;padding-bottom:72px;}
+.yj-body{background:var(--black);}
+.yj-body .hero,
+.yj-body main,
+.yj-body #site-footer{position:relative;z-index:1;}
 
-.yj-stage{
-  position:relative;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,min(560px,46vw)) minmax(0,1fr);
-  grid-template-areas:"tl disc tr" "bl disc br";
-  gap:18px 22px;
-  align-items:start;
-  padding-top:8px;
-}
-.yj-tl{grid-area:tl;}
-.yj-tr{grid-area:tr;}
-.yj-bl{grid-area:bl;}
-.yj-br{grid-area:br;}
-.yj-disc-wrap{
-  grid-area:disc;
-  position:relative;
-  z-index:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-}
+/* ---- 页首：只保留面包屑 ---- */
+.yj-head{max-width:none;padding:18px 28px 0;}
+.yj-head .crumb{margin-bottom:0;}
+
+.yj-main{display:flex;flex-direction:column;max-width:none;padding:0;}
 .yj-sky{
-  position:absolute;
+  position:fixed;
   inset:0;
   width:100%;
   height:100%;
@@ -1697,12 +1690,30 @@ body.read .crumb{letter-spacing:.06em;}
   pointer-events:none;
 }
 
+.yj-stage{
+  position:relative;
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  padding:18px 24px 26px;
+}
+.yj-disc-wrap{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+}
+
 /* ---- 卦盘按钮 ---- */
 .yj-disc{
   position:relative;
   display:block;
-  width:100%;
-  max-width:560px;
+  width:min(640px,52vw,56vh);
   padding:0;
   border:0;
   border-radius:50%;
@@ -1720,11 +1731,12 @@ body.read .crumb{letter-spacing:.06em;}
   inset:5%;
   z-index:-1;
   border-radius:50%;
-  background:radial-gradient(closest-side,rgba(210,153,34,.22),rgba(88,166,255,.10) 58%,rgba(88,166,255,0) 74%);
-  filter:blur(16px);
+  background:radial-gradient(closest-side,rgba(210,153,34,.20),rgba(88,166,255,.09) 58%,rgba(88,166,255,0) 74%);
+  filter:blur(18px);
   animation:yj-breathe 6.5s ease-in-out infinite;
   pointer-events:none;
 }
+.yj-disc.is-running::before{animation-duration:2.2s;}
 .yj-disc::after{
   content:"";
   position:absolute;
@@ -1751,29 +1763,22 @@ body.read .crumb{letter-spacing:.06em;}
 }
 
 /* ---- 盘面 SVG ---- */
-.yj-plate{fill:var(--bg-elev);stroke:var(--border-strong);stroke-width:2;}
+.yj-plate{fill:rgba(0,0,0,.34);stroke:rgba(210,153,34,.40);stroke-width:2;}
 .yj-cell-bg{
-  fill:var(--bg-elev-2);
-  stroke:var(--border-soft);
+  fill:rgba(255,255,255,.035);
+  stroke:rgba(255,255,255,.10);
   stroke-width:1;
   transition:fill .12s ease,stroke .12s ease;
 }
 .yj-cell-name{
   fill:var(--muted);
-  font-family:var(--read);
+  font-family:var(--yj-serif);
   font-size:26px;
   transition:fill .12s ease;
   pointer-events:none;
 }
-.yj-cell-num{
-  fill:var(--text-ghost);
-  font-family:var(--mono);
-  font-size:13px;
-  pointer-events:none;
-}
 .yj-cell.is-on .yj-cell-bg{fill:rgba(210,153,34,.30);stroke:var(--yellow);}
 .yj-cell.is-on .yj-cell-name{fill:var(--text-strong);}
-.yj-cell.is-on .yj-cell-num{fill:var(--yellow);}
 .yj-cell.is-final .yj-cell-bg{
   fill:rgba(210,153,34,.40);
   stroke:var(--accent-orange);
@@ -1786,11 +1791,11 @@ body.read .crumb{letter-spacing:.06em;}
   50%{fill:rgba(210,153,34,.52);}
 }
 
-.yj-tri-bg{fill:var(--bg-elev);stroke:var(--border);stroke-width:1;}
-.yj-tri-name{fill:var(--text-strong);font-family:var(--read);font-size:28px;}
-.yj-bar{fill:var(--text);}
+.yj-tri-bg{fill:rgba(255,255,255,.03);stroke:rgba(255,255,255,.12);stroke-width:1;}
+.yj-tri-name{fill:var(--text-strong);font-family:var(--yj-serif);font-size:28px;}
+.yj-bar{fill:var(--text-strong);}
 
-.yj-core{fill:var(--bg);stroke:var(--border);stroke-width:1.5;}
+.yj-core{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.12);stroke-width:1.5;}
 .yj-orbit{
   fill:none;
   stroke:var(--border-strong);
@@ -1804,135 +1809,153 @@ body.read .crumb{letter-spacing:.06em;}
 .yj-orbit-b{animation:yj-spin 78s linear infinite reverse;}
 @keyframes yj-spin{to{transform:rotate(360deg);}}
 
-.yj-fig-label{fill:var(--muted);font-family:var(--mono);font-size:17px;letter-spacing:.12em;}
-.yj-fig-name{fill:var(--text-strong);font-family:var(--read);font-size:54px;font-weight:600;}
-.yj-fig-meta{fill:var(--muted);font-family:var(--mono);font-size:15px;letter-spacing:.06em;}
-.yj-figure.is-empty{opacity:0;}
-.yj-line .yj-bar-yang,
-.yj-line .yj-bar-yin{display:none;}
-.yj-line.is-yang .yj-bar-yang,
-.yj-line.is-yin .yj-bar-yin{display:block;}
-.yj-figure .yj-bar{fill:var(--text-strong);}
+/* ---- 中心太极（自转由 yijing.js 驱动：平时慢转，起卦时先加速后减速） ---- */
+.yj-taiji-yang{fill:var(--text-strong);}
+.yj-taiji-yin{fill:var(--black);}
+.yj-taiji-ring{fill:none;stroke:rgba(210,153,34,.62);stroke-width:2;}
 
-/* ---- 四角原文面板 ---- */
-.yj-corner{
+/* ---- 卦盘正上方：首行卦象 + 左栏易经 / 右栏易传 ---- */
+.yj-text{
   position:relative;
   z-index:1;
+  width:100%;
+  max-width:900px;
   min-width:0;
-  min-height:118px;
-  padding:14px 16px 16px;
-  background:var(--bg-elev);
-  border:1px solid var(--border);
-  border-radius:10px;
-  transition:border-color .3s ease,box-shadow .3s ease;
-}
-.yj-corner.is-on{
-  border-color:rgba(210,153,34,.45);
-  box-shadow:0 0 24px rgba(210,153,34,.10);
-}
-.yj-c-head{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  margin-bottom:10px;
-  font-family:var(--mono);
-  font-size:10.5px;
-  letter-spacing:.14em;
-  color:var(--muted);
-}
-.yj-c-head .dot{
-  flex:0 0 auto;
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:var(--yellow);
-  box-shadow:0 0 8px rgba(210,153,34,.7);
-}
-.yj-c-name{
-  margin-left:auto;
-  font-family:var(--read);
-  font-size:14px;
-  letter-spacing:.06em;
-  color:var(--text-strong);
-}
-.yj-c-body{
+  padding:10px 18px 12px;
+  background:transparent;
+  border:1px solid rgba(210,153,34,.16);
+  border-radius:8px;
+  /* 起卦期间整个原文框（文字与边框）隐藏，只保留占位，卦盘不跳动 */
   opacity:0;
-  transform:translateY(6px);
-  transition:opacity .5s ease,transform .5s ease;
+  visibility:hidden;
+  transition:opacity .3s ease,visibility 0s linear .3s,border-color .3s ease;
 }
-.yj-corner.is-on .yj-c-body{opacity:1;transform:none;}
-.yj-yao{margin:0 0 8px;font-size:14.5px;line-height:1.85;color:var(--text);}
+.yj-text.is-on{
+  opacity:1;
+  visibility:visible;
+  border-color:rgba(210,153,34,.48);
+  transition:opacity .3s ease,visibility 0s linear 0s,border-color .3s ease;
+}
+/* 首行：第十六卦 豫 卦象：震上坤下，雷地豫 */
+.yj-t-first{
+  margin:0 0 8px;
+  /* 行高用固定像素（卦名字号更大也不会撑高行框）：空着时也占一行，
+     定格后原文框与卦盘都不会跳动。9px = 下内边距 7px + 下边框 1px + 行框对齐余量 1px */
+  min-height:calc(30px + 9px);
+  padding-bottom:7px;
+  border-bottom:1px solid rgba(210,153,34,.16);
+  font-family:var(--yj-serif);
+  font-size:17px;
+  line-height:30px;
+  letter-spacing:.04em;
+  color:var(--text);
+}
+.yj-t-no{color:var(--muted);}
+.yj-t-gname{color:var(--text-strong);font-size:20px;}
+.yj-t-xiang{font-weight:700;color:var(--yellow);}
+.yj-t-gua{color:var(--text);}
+.yj-t-cols{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:24px;
+  /* 高度固定：原文再长也在框内滚动，不把卦盘挤下去（240px 可完整显示 64 卦中的 60 卦） */
+  height:clamp(180px,26vh,240px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding-right:6px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(210,153,34,.45) transparent;
+}
+.yj-t-cols::-webkit-scrollbar{width:6px;}
+.yj-t-cols::-webkit-scrollbar-track{background:transparent;}
+.yj-t-cols::-webkit-scrollbar-thumb{background:rgba(210,153,34,.45);border-radius:3px;}
+.yj-col{min-width:0;}
+.yj-col-zhuan{
+  padding-left:24px;
+  border-left:1px solid rgba(210,153,34,.16);
+}
+.yj-col-title{
+  margin:0 0 6px;
+  font-family:var(--yj-serif);
+  font-size:13.5px;
+  font-weight:600;
+  letter-spacing:.32em;
+  color:var(--yellow);
+}
+.yj-yao{margin:0 0 4px;font-size:13.5px;line-height:1.62;color:var(--text);}
 .yj-yao:last-child{margin-bottom:0;}
 .yj-yao-lab{
   display:inline-block;
-  margin-right:8px;
-  padding:1px 6px;
-  border:1px solid var(--border-strong);
+  margin-right:6px;
+  padding:0 5px;
+  border:1px solid rgba(210,153,34,.42);
   border-radius:4px;
   font-family:var(--mono);
-  font-size:11.5px;
-  letter-spacing:.06em;
+  font-size:11px;
+  letter-spacing:.04em;
   color:var(--yellow);
   vertical-align:1px;
 }
-.yj-yao-txt{font-family:var(--read);}
+.yj-yao-txt{font-family:var(--yj-serif);}
 .yj-ch{
   display:inline-block;
   opacity:0;
   animation:yj-ink .5s ease forwards;
-  animation-delay:calc(var(--i,0) * 16ms);
+  animation-delay:calc(var(--i,0) * var(--yj-ink-step,16ms));
 }
 @keyframes yj-ink{
   from{opacity:0;transform:translateY(5px);}
   to{opacity:1;transform:none;}
 }
 
-/* ---- 提示与算式 ---- */
+/* ---- 提示与引文 ---- */
 .yj-hint{
-  margin:4px 0 0;
-  font-family:var(--mono);
-  font-size:12.5px;
-  letter-spacing:.14em;
+  margin:0;
+  min-height:1.9em;
+  font-family:var(--yj-serif);
+  font-size:21px;
+  line-height:1.9;
+  letter-spacing:.2em;
+  text-indent:.2em;
   color:var(--muted);
   text-align:center;
+  transition:color .4s ease;
 }
-.yj-meta{
-  margin:0;
-  min-height:1.7em;
-  font-family:var(--mono);
-  font-size:11.5px;
-  color:var(--text-dim);
-  text-align:center;
+.yj-hint.is-done{
+  color:var(--accent-orange);
+  animation:yj-quote 1.2s ease both;
 }
-.yj-sr{
-  position:absolute;
-  width:1px;
-  height:1px;
-  margin:-1px;
-  padding:0;
-  overflow:hidden;
-  clip:rect(0 0 0 0);
-  white-space:nowrap;
-  border:0;
+@keyframes yj-quote{
+  from{opacity:0;transform:translateY(6px);}
+  to{opacity:1;transform:none;}
 }
 
 @media (max-width:860px){
-  /* 窄屏：卦盘独占一行，四角面板改成两列排布 */
-  .yj-stage{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"disc disc" "tl tr" "bl br";
-    gap:16px;
+  .yj-head{padding:14px 18px 0;}
+  .yj-stage{gap:14px;padding:14px 18px 22px;}
+  .yj-disc{width:min(560px,90vw);}
+  /* 窄屏：两栏改成上下排，原文框给高一些 */
+  .yj-t-cols{
+    grid-template-columns:minmax(0,1fr);
+    row-gap:12px;
+    height:clamp(240px,42vh,360px);
   }
-  .yj-disc{max-width:520px;}
+  .yj-col-zhuan{
+    padding-left:0;
+    padding-top:12px;
+    border-left:0;
+    border-top:1px solid rgba(210,153,34,.16);
+  }
 }
 @media (max-width:560px){
-  /* 手机：四角面板单列 */
-  .yj-stage{
-    grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"disc" "tl" "tr" "bl" "br";
-    gap:14px;
-  }
-  .yj-fig-name{font-size:46px;}
+  .yj-text{padding:9px 14px 11px;}
+  .yj-t-first{font-size:15.5px;line-height:28px;min-height:calc(28px + 9px);}
+  .yj-t-gname{font-size:18px;}
+  .yj-hint{font-size:18px;letter-spacing:.14em;text-indent:.14em;}
+}
+@media (max-width:340px){
+  /* 超窄屏首行会折成两行：占位按两行算，卦盘仍然不跳动 */
+  .yj-t-first{min-height:calc(56px + 9px);}
 }
 @media (prefers-reduced-motion:reduce){
   .yj-disc::before,
@@ -1940,8 +1963,9 @@ body.read .crumb{letter-spacing:.06em;}
   .yj-disc.is-settled::after,
   .yj-orbit-a,
   .yj-orbit-b,
-  .yj-cell.is-final .yj-cell-bg{animation:none;}
-  .yj-corner,
-  .yj-c-body{transition:none;transform:none;}
+  .yj-cell.is-final .yj-cell-bg,
+  .yj-hint.is-done{animation:none;}
+  .yj-text,
+  .yj-text.is-on{transition:none;}
   .yj-ch{animation:none;opacity:1;}
 }
