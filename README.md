@@ -186,7 +186,7 @@ python tools/check.py # 提交前自检（0 error 才可提交）
 
 部署：纯静态，把仓库文件放入任意静态托管即可。**应排除的开发文件**：`README.md` / `LICENSE` / `tools/` / `src/` / `site.json` / `package.json` / `package-lock.json` / `.gitignore` / `.editorconfig` / `.gitattributes` / `server/`（`node_modules/` 已被 `.gitignore` 排除，不进仓库）。文本附件、音频与软件包不在仓库内，统一经 Cloudflare R2 的 `/r2/*` Worker 提供，见第四节。
 
-速度说明：压缩可减少传输体积；访问延迟的主因在网络路由（Cloudflare 免费版回源），建议在 Cloudflare 对 `.html` 设短缓存（或 CDN 加速）以降低 TTFB。
+速度说明：压缩可减少传输体积；访问延迟的主因在网络路由（Cloudflare 免费版回源）。Cloudflare 已对根路径 `/` 与 `.html` 开启 Cache Rule，边缘按源站 `s-maxage=300` 缓存 5 分钟、浏览器不缓存，以降低 TTFB；更新 HTML 后可在 Cloudflare 执行 Purge Cache 立即生效。
 
 ### 7. 交付前自检
 
@@ -296,7 +296,10 @@ location = /nginx_status {
   - `css|js|svg|ico|webmanifest|woff2` → `max-age=31536000, immutable`（文件名带内容哈希，可安全长缓存）；
   - 仍保留在源站的图片等资源按原 `location ~*` 规则做防盗链与长缓存；
   - 其余走 `location /`：`max-age=0, s-maxage=300`（HTML 由 CDN 缓存 5 分钟，浏览器不缓存）。
-- **注意**：音频 / 文本文件名固定且缓存 7 天，更新 R2 对象后需在 Cloudflare 手动 Purge Cache 才即时生效。
+- **Cloudflare Cache Rules**（`http_request_cache_settings` 阶段，两条 `set_cache_settings` 规则）：
+  - 媒体 / 文档 / 软件包 / 图片扩展名：`cache: true`，遵循源站缓存头；
+  - HTML：表达式 `(http.request.uri.path.extension eq "html" or http.request.uri.path eq "/")`，`cache: true`、Edge TTL `respect_origin`（按源站 `s-maxage=300` 缓存 5 分钟）、Browser TTL `bypass`（浏览器不缓存）。验证方式：同一 URL 首次响应 `cf-cache-status: MISS`，再次请求为 `HIT` 且带 `Age`。
+- **注意**：音频 / 文本文件名固定且缓存 7 天，更新 R2 对象后需在 Cloudflare 手动 Purge Cache 才即时生效；HTML 更新后如需立即全量生效，也可按 URL 或整区 Purge Cache。
 
 ### 3. 防盗链（Hotlink Protection）
 
